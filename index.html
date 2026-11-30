@@ -675,6 +675,66 @@
       -webkit-user-drag: none;
     }
 
+    /* Editorial diagonal smoked-glass facet ('стеклянный срез') masked strictly to silhouette */
+    .portrait-glass-sheen {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-position: center bottom;
+      mask-position: center bottom;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+    }
+
+    /* Upper-right beveled smoked crimson glass plane with subtle specular reflection */
+    .portrait-glass-sheen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(300px circle at var(--lx, 68%) var(--ly, 28%), rgba(255, 255, 255, 0.22) 0%, rgba(255, 42, 72, 0.16) 34%, transparent 72%),
+        linear-gradient(228deg,
+          rgba(255, 42, 72, 0.30) 0%,
+          rgba(224, 16, 48, 0.18) 38%,
+          rgba(255, 240, 244, 0.14) 48.2%,
+          rgba(255, 255, 255, 0.32) 49.4%,
+          rgba(255, 42, 72, 0.10) 50.6%,
+          transparent 54%);
+      mix-blend-mode: screen;
+      opacity: 0.78;
+    }
+
+    /* Soft refractive glow & depth polish along the glass bevel */
+    .portrait-glass-edge {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0.85;
+      background:
+        linear-gradient(228deg,
+          rgba(224, 16, 48, 0.26) 0%,
+          rgba(255, 255, 255, 0.22) 49.0%,
+          rgba(255, 255, 255, 0.48) 49.6%,
+          transparent 51.5%);
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-position: center bottom;
+      mask-position: center bottom;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      animation: glassBevelBreathe 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes glassBevelBreathe {
+      0%   { opacity: 0.68; }
+      100% { opacity: 0.96; }
+    }
+
     .hero-meta-line {
       margin-top: 38px;
       padding-top: 22px;
@@ -1708,6 +1768,8 @@
                 <div class="portrait-aura" id="portrait-aura" aria-hidden="true"></div>
                 <div class="portrait-figure" id="portrait-figure">
                   <img id="hero-3d-img" src="assets/yeraly-portrait.webp" alt="Yeraly Abutalifuly" width="768" height="986" />
+                  <div class="portrait-glass-sheen" id="portrait-glass-sheen" aria-hidden="true"></div>
+                  <div class="portrait-glass-edge" id="portrait-glass-edge" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -3178,10 +3240,22 @@
     update();
   })();
 
-  /* Subtle scroll-only portrait parallax (natural, zero uncanny cursor face-tracking) */
+  /* Portrait: subtle scroll parallax + soft silhouette-masked glass light refraction (head stays steady!) */
   (function heroPortraitScroll() {
     var figure = document.getElementById('portrait-figure');
+    var img = document.getElementById('hero-3d-img');
+    var sheen = document.getElementById('portrait-glass-sheen');
+    var edge = document.getElementById('portrait-glass-edge');
+    if (img) {
+      var maskUrl = 'url("' + img.getAttribute('src') + '")';
+      [sheen, edge].forEach(function (el) {
+        if (!el) return;
+        el.style.webkitMaskImage = maskUrl;
+        el.style.maskImage = maskUrl;
+      });
+    }
     if (!figure || reduceMotion) return;
+
     var ticking = false;
     function update() {
       var y = Math.min(28, Math.max(0, window.scrollY * 0.045));
@@ -3194,6 +3268,16 @@
         window.requestAnimationFrame(update);
       }
     }, { passive: true });
+
+    /* Gentle cursor specular reflection across the glass facet — portrait itself stays calm & steady */
+    if (sheen) {
+      window.addEventListener('pointermove', function (e) {
+        var nx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
+        var ny = (e.clientY / Math.max(1, window.innerHeight)) * 100;
+        sheen.style.setProperty('--lx', (35 + nx * 0.55).toFixed(1) + '%');
+        sheen.style.setProperty('--ly', (10 + ny * 0.50).toFixed(1) + '%');
+      }, { passive: true });
+    }
   })();
 
   /* Linear-style cursor spotlight on project rows & capability cards */
