@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yeraly Abutalifuly · Backend &amp; Systems Engineering</title>
+  <meta name="description" content="Production backends, internal operations platforms, and deterministic AI workflows designed, tested, and deployed end to end. Clients in the US and Kazakhstan." />
+  <meta name="theme-color" content="#08090c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Yeraly Abutalifuly · Backend &amp; Systems Engineering" />
+  <meta property="og:description" content="Software built to survive production, not just a demo. Backends, internal platforms, and applied AI systems built end to end." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2305060a'/%3E%3Cpath d='M7 24L15 8h3l-8 16H7zm9 0l4.5-9L25 24h-3.2l-1.3-3-1.4 3H16z' fill='%23f2f4f7'/%3E%3Crect x='6' y='26' width='20' height='2' fill='%23e01030'/%3E%3C/svg%3E" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ========================================================================
+       Yeraly Abutalifuly — Single-page engineering site
+       Restrained dark ground, structural crimson, hairline rules, zero bloat.
+       ======================================================================== */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 106.25%;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+      background: #08090c;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow-x: hidden;
+    }
+
+    .site-root {
+      --black: #05060a;
+      --black-soft: #0d0f14;
+      --graphite: #1b1f27;
+
+      --paper: #08090c;
+      --paper-2: #0f1116;
+      --paper-3: #14171e;
+
+      --red: #e01030;
+      --red-700: #b00c26;
+      --red-400: #ff2a48;
+      --red-tint: rgba(224, 16, 48, 0.08);
+      --red-ring: rgba(224, 16, 48, 0.22);
+
+      --text: #f2f4f7;
+      --text-2: #a4a4aa;
+      --text-3: #767f8c;
+      --text-inv: #ffffff;
+
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --line-inv: rgba(255, 255, 255, 0.13);
+      --line-inv-2: rgba(255, 255, 255, 0.07);
+
+      --r-sm: 3px;
+      --r: 5px;
+
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.6);
+      --shadow-2: 0 1px 3px rgba(0, 0, 0, 0.45), 0 18px 38px -20px rgba(0, 0, 0, 0.85);
+
+      --maxw: clamp(1120px, 90vw, 1380px);
+      --gutter: clamp(20px, 4vw, 48px);
+      --section-y: clamp(56px, 5.8vw, 84px);
+      --header-h: 72px;
+
+      --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-fast: 0.16s var(--ease);
+      --t: 0.26s var(--ease);
+
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: 'kern' 1, 'liga' 1, 'cv11' 1;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .site-root h1,
+    .site-root h2,
+    .site-root h3,
+    .site-root h4 {
+      margin: 0;
+      font-weight: 650;
+      line-height: 1.14;
+      letter-spacing: -0.024em;
+      color: var(--text);
+    }
+
+    .site-root p { margin: 0; }
+    .site-root ul, .site-root ol { margin: 0; padding: 0; }
+    .site-root li { list-style: none; }
+    .site-root a { text-decoration: none; }
+    .site-root a:not(.btn):not(.arrow):not(.link-u) { color: inherit; }
+    .site-root button { font: inherit; color: inherit; }
+    .site-root strong { font-weight: 620; color: var(--text); }
+    .site-root svg { display: block; max-width: 100%; height: auto; }
+
+    .site-root ::selection {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .site-root :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* Subtle 3D perspective background canvas */
+    canvas.atmo {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    /* Top scroll progress crimson hairline */
+    .scroll-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 150;
+      pointer-events: none;
+      background: transparent;
+    }
+    .scroll-rail-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--red-700), var(--red-400));
+      will-change: width;
+    }
+
+    .site-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      transform: translate(-50%, -180%);
+      z-index: 200;
+      background: var(--black);
+      color: #fff;
+      padding: 10px 18px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      font-size: 14px;
+      font-weight: 560;
+      transition: transform var(--t);
+    }
+    .skip-link:focus { transform: translate(-50%, 0); }
+
+    /* Layout */
+    .wrap {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section {
+      padding-block: var(--section-y);
+      position: relative;
+    }
+
+    .section.bordered {
+      border-top: 1px solid var(--line);
+    }
+
+    main > .section:nth-of-type(odd) {
+      background-image: radial-gradient(62% 48% at 96% 10%, rgba(224, 16, 48, 0.045), transparent 70%);
+    }
+
+    main > .section:nth-of-type(even) {
+      background-image: radial-gradient(58% 48% at 4% 20%, rgba(224, 16, 48, 0.035), transparent 68%);
+    }
+
+    .band-dark {
+      position: relative;
+      background-color: rgba(5, 6, 10, 0.86);
+      color: var(--text-inv);
+      background-image:
+        radial-gradient(120% 100% at 12% 0%, rgba(224, 16, 48, 0.08), transparent 58%),
+        radial-gradient(90% 90% at 100% 100%, rgba(224, 16, 48, 0.04), transparent 60%);
+    }
+
+    .band-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-700) 34%, transparent 78%);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .row-between {
+      justify-content: space-between;
+    }
+
+    .row-split {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .mt-s { margin-top: 12px; }
+    .mt-m { margin-top: 24px; }
+    .mt-l { margin-top: 40px; }
+    .mt-xl { margin-top: 56px; }
+
+    /* Typography */
+    .tick {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-style: italic;
+      font-weight: 620;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    .tick::after {
+      content: '';
+      flex: 1 1 auto;
+      height: 5px;
+      border-top: 1px solid rgba(224, 16, 48, 0.45);
+      border-bottom: 1px solid rgba(224, 16, 48, 0.45);
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .kicker .accent-dot {
+      color: var(--red);
+      margin-inline: 8px;
+    }
+
+    .h-page {
+      font-size: clamp(2.15rem, 4.7vw, 3.85rem);
+      font-weight: 680;
+      letter-spacing: -0.032em;
+      line-height: 1.06;
+    }
+
+    .h-section {
+      font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+      letter-spacing: -0.027em;
+    }
+
+    .h-card {
+      font-size: 1.2rem;
+      letter-spacing: -0.016em;
+      line-height: 1.3;
+    }
+
+    .lede {
+      font-size: clamp(1.03rem, 1.35vw, 1.22rem);
+      line-height: 1.64;
+      color: var(--text-2);
+    }
+
+    .body-2 {
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--text-2);
+    }
+
+    .small {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: var(--text-3);
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Buttons & links */
+    .btn {
+      --btn-bg: var(--black);
+      --btn-fg: #fff;
+      --btn-bd: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 46px;
+      padding-inline: 22px;
+      border: 1px solid var(--btn-bd);
+      border-radius: var(--r-sm);
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-size: 0.905rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast),
+        transform var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-2);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-1);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      transition: transform var(--t-fast);
+    }
+
+    .btn:hover svg {
+      transform: translateX(3px);
+    }
+
+    .btn-red {
+      --btn-bg: var(--red);
+      --btn-fg: #fff;
+    }
+
+    .btn-red:hover {
+      --btn-bg: var(--red-700);
+      box-shadow: 0 6px 20px -8px rgba(224, 16, 48, 0.35);
+    }
+
+    .btn-ghost {
+      --btn-bg: transparent;
+      --btn-fg: var(--text);
+      --btn-bd: var(--line-strong);
+    }
+
+    .btn-ghost:hover {
+      --btn-bd: rgba(255, 255, 255, 0.36);
+      --btn-bg: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-sm {
+      height: 38px;
+      padding-inline: 16px;
+      font-size: 0.855rem;
+    }
+
+    .arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--red-400);
+      transition: gap var(--t-fast), color var(--t-fast);
+    }
+
+    .arrow svg {
+      width: 14px;
+      height: 14px;
+      transition: transform var(--t-fast);
+    }
+
+    .arrow:hover {
+      color: #fff;
+    }
+
+    .arrow:hover svg {
+      transform: translateX(4px);
+    }
+
+    .link-u {
+      color: var(--text);
+      border-bottom: 1px solid var(--line-strong);
+      transition: border-color var(--t-fast), color var(--t-fast);
+    }
+
+    .link-u:hover {
+      color: var(--red-400);
+      border-color: var(--red-400);
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 9, 12, 0.84);
+      backdrop-filter: saturate(170%) blur(14px);
+      -webkit-backdrop-filter: saturate(170%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--t), box-shadow var(--t);
+    }
+
+    .header.is-scrolled {
+      border-bottom-color: var(--line);
+      box-shadow: 0 18px 40px -26px #000;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: var(--header-h);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      flex: none;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line);
+      background: var(--black);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav a {
+      position: relative;
+      padding: 8px 13px;
+      border-radius: var(--r-sm);
+      font-size: 0.89rem;
+      font-weight: 540;
+      color: var(--text-2);
+      transition: color var(--t-fast), background var(--t-fast);
+    }
+
+    .nav a:hover,
+    .nav a.is-active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .nav a.is-active::after {
+      content: '';
+      position: absolute;
+      left: 13px;
+      right: 13px;
+      bottom: 1px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .nav > .btn { display: none; }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: none;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .lang-btn {
+      background: none;
+      border: 0;
+      padding: 4px 5px;
+      cursor: pointer;
+      color: var(--text-3);
+      font-weight: 550;
+      transition: color var(--t-fast);
+    }
+
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn[aria-pressed='true'] { color: var(--text); border-bottom: 1.5px solid var(--red); }
+
+    .burger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--paper);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .burger span {
+      position: absolute;
+      left: 11px;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      transition: transform var(--t), opacity var(--t-fast);
+    }
+
+    .burger span:nth-child(1) { top: 14px; }
+    .burger span:nth-child(2) { top: 19px; }
+    .burger span:nth-child(3) { top: 24px; }
+
+    .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+    .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+    /* Hero (2-column balanced with right 3D studio frame) */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(52px, 6.4vw, 92px) clamp(44px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(75% 115% at 82% 18%, rgba(224, 16, 48, 0.13), transparent 62%),
+        rgba(8, 9, 12, 0.42);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.24fr) minmax(300px, 0.76fr);
+      gap: clamp(32px, 4.5vw, 68px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .page-hero .h-page {
+      margin-top: 16px;
+      max-width: 17ch;
+    }
+
+    .page-hero .lede {
+      margin-top: 20px;
+      max-width: 56ch;
+    }
+
+    .hero-visual-wrap {
+      perspective: 1200px;
+      min-width: 0;
+    }
+
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r);
+      background: var(--black);
+      overflow: hidden;
+      box-shadow: 0 32px 72px -28px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color var(--t), box-shadow var(--t);
+    }
+
+    .hero-frame:hover {
+      border-color: rgba(224, 16, 48, 0.42);
+      box-shadow: 0 36px 84px -26px rgba(0, 0, 0, 0.96), 0 0 34px -16px rgba(224, 16, 48, 0.35);
+    }
+
+    .hero-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 35%), rgba(224, 16, 48, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .hero-frame:hover::before {
+      opacity: 1;
+    }
+
+    .hero-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      max-height: 500px;
+      width: 100%;
+      overflow: hidden;
+      background: #05060a;
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.02);
+      transition: transform 0.7s var(--ease-out);
+    }
+
+    .hero-frame:hover .hero-media img {
+      transform: scale(1.055);
+    }
+
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 6, 10, 0.04) 0%, rgba(5, 6, 10, 0) 58%, rgba(5, 6, 10, 0.76) 100%);
+      pointer-events: none;
+    }
+
+    .hero-frame-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 6, 10, 0.94);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-3);
+    }
+
+    .hero-frame-foot strong {
+      color: var(--text-2);
+      font-weight: 580;
+    }
+
+    .hero-frame-foot .accent-mark {
+      color: var(--red-400);
+    }
+
+    .hero-meta-line {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-3);
+    }
+
+    .hero-meta-line span strong {
+      display: block;
+      color: var(--text);
+      font-weight: 580;
+      margin-bottom: 3px;
+    }
+
+    /* Fact strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: clamp(38px, 4.4vw, 56px);
+      border-bottom: 1px solid var(--line-inv-2);
+    }
+
+    .stat {
+      padding: 6px 28px;
+      border-left: 1px solid var(--line-inv);
+      min-width: 0;
+    }
+
+    .stat:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .stat-n {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .stat-n .suf {
+      color: var(--red-400);
+      font-size: 0.52em;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .stat-label {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--text-2);
+      max-width: 24ch;
+    }
+
+    .stat-note {
+      margin-top: 5px;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    /* Filter tabs (minimal architectural, zero AI pill bloat) */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab {
+      height: 34px;
+      padding-inline: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 540;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+
+    .tab:hover {
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    .tab[aria-selected='true'] {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .tab .count {
+      opacity: 0.6;
+      margin-left: 6px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+
+    /* Feed (insights.html signature layout) */
+    .feed {
+      border-top: 1px solid var(--line);
+    }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: 272px minmax(0, 1fr);
+      gap: clamp(22px, 3vw, 42px);
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background var(--t);
+    }
+
+    .feed-item[hidden] {
+      display: none;
+    }
+
+    .feed-item:hover {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.025), transparent 72%);
+    }
+
+    .feed-thumb {
+      position: relative;
+      aspect-ratio: 480 / 270;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      background: #06070a;
+      display: block;
+      align-self: start;
+      transition: border-color var(--t-fast);
+    }
+
+    .feed-item:hover .feed-thumb {
+      border-color: var(--line-strong);
+    }
+
+    .cover-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cover-art [class*='stroke'] { vector-effect: non-scaling-stroke; }
+    .cover-art .stroke { fill: none; stroke: var(--text-2); stroke-width: 1.25; }
+    .cover-art .stroke-dim { fill: none; stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; }
+    .cover-art .stroke-red { fill: none; stroke: var(--red); stroke-width: 1.6; }
+    .cover-art .fill-red { fill: var(--red); }
+    .cover-art .fill-red-soft { fill: rgba(224, 16, 48, 0.18); }
+    .cover-art .fill-dim { fill: rgba(255, 255, 255, 0.08); }
+    .cover-art .dash { stroke-dasharray: 5 5; }
+    .cover-art .grid-line { stroke: rgba(255, 255, 255, 0.055); stroke-width: 1; }
+    .cover-art .mp { fill: none; stroke: none; }
+    .cover-art .flow { fill: var(--red-400); }
+    .cover-art .lbl {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      fill: #b8c0cc;
+    }
+    .cover-art .lbl-dim {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      fill: #767f8c;
+    }
+    .cover-art .lbl-red {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      fill: #ff2a48;
+    }
+
+    .feed-body {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .feed-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .feed-meta .cat {
+      color: var(--red-400);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .feed-meta .sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--line-strong);
+    }
+
+    .feed-body h3 {
+      font-size: clamp(1.18rem, 1.8vw, 1.54rem);
+      margin-top: 11px;
+      transition: color var(--t-fast);
+    }
+
+    .feed-item:hover .feed-body h3 {
+      color: #fff;
+    }
+
+    .feed-body .body-2 {
+      margin-top: 10px;
+      max-width: 68ch;
+    }
+
+    .feed-foot {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .feed-stack {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    /* Definition list (What I build & stack) */
+    .deflist {
+      border-top: 1px solid var(--line);
+    }
+
+    .deflist > div {
+      display: grid;
+      grid-template-columns: minmax(210px, 0.36fr) minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .deflist dt {
+      font-size: 0.96rem;
+      font-weight: 620;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .deflist dt .idx {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--red);
+      margin-right: 10px;
+    }
+
+    .deflist dd {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.66;
+      color: var(--text-2);
+    }
+
+    .deflist dd .sub-stack {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    /* Split layout, steps, checklist */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .step:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-n {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--red);
+      padding-top: 2px;
+      min-width: 30px;
+    }
+
+    .step h3 {
+      font-size: 1.04rem;
+    }
+
+    .step p {
+      margin-top: 7px;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 15px 0 15px 28px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+      color: var(--text-2);
+    }
+
+    .checklist li:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 3px;
+      top: 22px;
+      width: 6px;
+      height: 10px;
+      border: 1.6px solid var(--red);
+      border-top: 0;
+      border-left: 0;
+      transform: rotate(42deg);
+    }
+
+    /* Compact stack matrix */
+    .stack-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .stack-list > div {
+      display: grid;
+      grid-template-columns: minmax(110px, 0.28fr) minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stack-list dt {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin: 0;
+    }
+
+    .stack-list dd {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--text-2);
+    }
+
+    /* Contact band + form */
+    .contact-band {
+      padding-block: clamp(60px, 7vw, 96px);
+    }
+
+    .form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 580;
+      color: var(--text);
+    }
+
+    .field .req { color: var(--red); }
+
+    .field .hint {
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--paper-2);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+
+    .input::placeholder,
+    .textarea::placeholder {
+      color: var(--text-3);
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-ring);
+    }
+
+    .textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa3b0' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+    }
+
+    .field-error .input,
+    .field-error .textarea {
+      border-color: var(--red);
+    }
+
+    .form-note {
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      font-size: 0.88rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .form-note.ok {
+      border-color: rgba(224, 16, 48, 0.32);
+      background: var(--red-tint);
+      color: var(--text);
+    }
+
+    .direct-box {
+      border: 1px solid var(--line-inv);
+      border-radius: var(--r);
+      background: var(--black);
+      padding: 28px;
+    }
+
+    .direct-box .deflist {
+      margin-top: 18px;
+      border-top-color: var(--line-inv-2);
+    }
+
+    .direct-box .deflist > div {
+      grid-template-columns: minmax(96px, 0.34fr) minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom-color: var(--line-inv-2);
+    }
+
+    .direct-box .deflist dt {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      font-weight: 560;
+    }
+
+    .direct-box .deflist dd {
+      font-size: 0.92rem;
+    }
+
+    .next-box {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: rgba(15, 17, 22, 0.7);
+      padding: 26px 28px;
+    }
+
+    .next-box .step {
+      padding: 16px 0;
+    }
+
+    .next-box .step:first-child {
+      margin-top: 14px;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* Quick-lead modal (minimal architectural, zero bloat) */
+    .lead-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5, 6, 10, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--t), visibility var(--t);
+    }
+
+    .lead-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lead-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: #0b0d12;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r);
+      padding: 28px;
+      box-shadow: 0 36px 80px -24px rgba(0, 0, 0, 0.95);
+      transform: translateY(12px) scale(0.985);
+      transition: transform var(--t);
+      overflow: hidden;
+    }
+
+    .lead-modal.is-open .lead-dialog {
+      transform: none;
+    }
+
+    .lead-dialog::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-700) 48%, transparent 100%);
+    }
+
+    .lead-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .lead-close {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: transparent;
+      color: var(--text-2);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color var(--t-fast), color var(--t-fast);
+    }
+
+    .lead-close:hover {
+      border-color: var(--line-strong);
+      color: #fff;
+    }
+
+    .lead-context {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-left: 2px solid var(--red);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-2);
+    }
+
+    .lead-modal-foot {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-3);
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line-inv-2);
+      background: var(--black);
+      padding-block: 30px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-3);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-2);
+      transition: color var(--t-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--red-400);
+    }
+
+    /* Scroll reveal */
+    .js [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .js [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .site-root { --header-h: 62px; }
+      .burger { display: block; }
+
+      .nav {
+        position: fixed;
+        inset: var(--header-h) 0 auto 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 16px var(--gutter) 24px;
+        background: #0b0d12;
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow-2);
+        transform: translateY(-8px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--t), transform var(--t), visibility var(--t);
+      }
+
+      .nav.is-open {
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+      }
+
+      .nav a {
+        padding: 12px 10px;
+        font-size: 1rem;
+      }
+
+      .nav > .btn {
+        display: inline-flex;
+        margin-top: 10px;
+        height: 46px;
+      }
+
+      .header-cta > .btn {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 0;
+      }
+
+      .stat { padding-inline: 20px; }
+      .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+
+      .feed-item {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .deflist > div,
+      .split,
+      .grid-2-form,
+      .hero-meta-line,
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        aspect-ratio: 4 / 5;
+        max-height: 440px;
+      }
+
+      .deflist > div { gap: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="site-root" id="top">
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scroll-fill"></div></div>
+  <canvas class="atmo" id="atmo-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-layer">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <!-- Header -->
+    <header class="header" data-header>
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Yeraly Abutalifuly">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+              <path d="M6 23L14.2 7h3.2L9.2 23H6zm9.5 0l4.6-9.2L24.8 23h-3.1l-1.5-3.2-1.5 3.2h-3.2z" fill="#f2f4f7"/>
+              <rect x="6" y="25.5" width="20" height="2.2" fill="#e01030"/>
+            </svg>
+          </span>
+          <span class="brand-name" data-i18n="brand">Yeraly Abutalifuly</span>
+        </a>
+
+        <nav class="nav" id="site-nav" aria-label="Navigation">
+          <a href="#work" data-i18n="nav_work">Work</a>
+          <a href="#capabilities" data-i18n="nav_cap">What I build</a>
+          <a href="#process" data-i18n="nav_proc">How I work</a>
+          <a href="#contact" data-i18n="nav_contact">Contact</a>
+          <button class="btn btn-red btn-sm" type="button" data-open-lead data-i18n="cta_header">Discuss a project</button>
+        </nav>
+
+        <div class="header-cta">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          </div>
+          <button class="btn btn-red btn-sm" type="button" data-open-lead data-i18n="cta_header">Discuss a project</button>
+          <button class="burger" data-burger type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <p class="kicker">
+                <span data-i18n="hero_kicker_1">Yeraly Abutalifuly</span>
+                <span class="accent-dot" aria-hidden="true">/</span>
+                <span data-i18n="hero_kicker_2">Backend, Internal Platforms &amp; Applied AI</span>
+              </p>
+              <h1 class="h-page" data-i18n="hero_title">Software built to survive production, not just a demo.</h1>
+              <p class="lede" data-i18n="hero_lede">
+                I design, build, and deploy production backends, internal operations platforms, and deterministic AI workflows from scratch — architecture, database schema, automated tests, and server deployment handled end to end. Delivered for companies in the United States and Kazakhstan.
+              </p>
+              <div class="row mt-l">
+                <button class="btn btn-red" type="button" data-open-lead>
+                  <span data-i18n="hero_cta_1">Discuss a project</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <a class="btn btn-ghost" href="#work" data-i18n="hero_cta_2">Selected work</a>
+              </div>
+            </div>
+
+            <!-- Right editorial 3D visual (swap img src to your own studio photo anytime) -->
+            <div class="hero-visual-wrap">
+              <div class="hero-frame" id="hero-frame">
+                <div class="hero-media">
+                  <img id="hero-3d-img" src="assets/yeraly-portrait.webp" alt="Yeraly Abutalifuly" width="768" height="960" />
+                </div>
+                <div class="hero-frame-foot">
+                  <span><strong data-i18n="frame_l">Yeraly Abutalifuly</strong></span>
+                  <span><span class="accent-mark" aria-hidden="true">//</span> Almaty · UTC+5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-meta-line">
+            <span data-i18n="meta_1"><strong>Stack:</strong> Python · Django · FastAPI · TypeScript · PostgreSQL · Docker</span>
+            <span data-i18n="meta_2"><strong>Base:</strong> Almaty (UTC+5) · remote overlap with US &amp; EU</span>
+            <span data-i18n="meta_3"><strong>Format:</strong> Fixed milestones or monthly retainer</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Facts strip -->
+      <section class="band-dark" aria-label="Engineering facts">
+        <div class="wrap">
+          <div class="stats">
+            <div class="stat" data-reveal>
+              <div class="stat-n"><span data-count="3">3</span><span class="suf">+</span></div>
+              <p class="stat-label" data-i18n="stat_1_l">Years shipping commercial software</p>
+              <p class="stat-note" data-i18n="stat_1_n">Greenfield systems &amp; legacy rescue</p>
+            </div>
+            <div class="stat" data-reveal>
+              <div class="stat-n"><span data-count="703">703</span></div>
+              <p class="stat-label" data-i18n="stat_2_l">Automated tests in one SaaS product</p>
+              <p class="stat-note" data-i18n="stat_2_n">Built to extend without rewrites</p>
+            </div>
+            <div class="stat" data-reveal>
+              <div class="stat-n">US<span class="suf">/</span>KZ</div>
+              <p class="stat-label" data-i18n="stat_3_l">Production clients delivered</p>
+              <p class="stat-note" data-i18n="stat_3_n">Direct engineer-to-founder workflow</p>
+            </div>
+            <div class="stat" data-reveal>
+              <div class="stat-n">2–4<span class="suf">wk</span></div>
+              <p class="stat-label" data-i18n="stat_4_l">Typical first production release</p>
+              <p class="stat-note" data-i18n="stat_4_n">Working software every iteration</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected work (insights.html feed architecture) -->
+      <section class="section" id="work">
+        <div class="wrap">
+          <div class="row-split" data-reveal>
+            <div>
+              <p class="tick" data-i18n="work_tick">Selected work</p>
+              <h2 class="h-section mt-s" data-i18n="work_title">Systems shipped to production</h2>
+            </div>
+            <div class="tabs" data-filter-group="work" role="tablist" aria-label="Filter projects">
+              <button class="tab" type="button" role="tab" data-filter="all" aria-selected="true"><span data-i18n="f_all">All</span><span class="count"></span></button>
+              <button class="tab" type="button" role="tab" data-filter="commercial" aria-selected="false"><span data-i18n="f_comm">Commercial</span><span class="count"></span></button>
+              <button class="tab" type="button" role="tab" data-filter="platforms" aria-selected="false"><span data-i18n="f_plat">Platforms</span><span class="count"></span></button>
+              <button class="tab" type="button" role="tab" data-filter="ai" aria-selected="false"><span data-i18n="f_ai">Applied AI</span><span class="count"></span></button>
+            </div>
+          </div>
+
+          <div class="feed mt-l" data-filter-target="work">
+            <!-- Project 1: R&D Right Now — Edge SWA -> Azure Python Functions -> 200 OK (+ SMTP failover) -->
+            <article class="feed-item" data-tags="commercial" data-reveal>
+              <a class="feed-thumb" href="https://www.rdrightnow.com" target="_blank" rel="noopener" aria-label="R&D Right Now architecture diagram">
+                <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
+                  <g class="grid-line">
+                    <path d="M0 54h480M0 108h480M0 162h480M0 216h480"/>
+                    <path d="M60 0v270M120 0v270M180 0v270M240 0v270M300 0v270M360 0v270M420 0v270"/>
+                  </g>
+                  <!-- Edge Static Web App -->
+                  <rect class="stroke" x="30" y="68" width="108" height="68"/>
+                  <text class="lbl" x="44" y="96">EDGE SWA</text>
+                  <text class="lbl-dim" x="44" y="118">FORM POST</text>
+                  <!-- Azure Functions Python API -->
+                  <rect class="fill-red-soft" x="182" y="68" width="118" height="68"/>
+                  <rect class="stroke-red" x="182" y="68" width="118" height="68"/>
+                  <text class="lbl-red" x="196" y="96">AZURE FN</text>
+                  <text class="lbl-dim" x="196" y="118">PYTHON API</text>
+                  <!-- 200 OK Response -->
+                  <rect class="stroke" x="344" y="68" width="106" height="68"/>
+                  <text class="lbl" x="364" y="96">200 OK</text>
+                  <text class="lbl-dim" x="358" y="118">DELIVERED</text>
+                  <!-- Failover SMTP route -->
+                  <rect class="stroke-dim dash" x="182" y="182" width="268" height="44"/>
+                  <text class="lbl-dim" x="198" y="209">AUTO MAIL FAILOVER · ZERO DROPS</text>
+                  <!-- Connections -->
+                  <path class="stroke-red" d="M138 102h44M300 102h44"/>
+                  <path class="stroke-dim dash" d="M241 136v46"/>
+                  <!-- Live HTTP request pulse -->
+                  <path class="mp" id="mp-rdrn" d="M138 102h206"/>
+                  <circle class="flow" r="4.5"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#mp-rdrn"/></animateMotion></circle>
+                  <circle class="stroke-red" cx="354" cy="92" r="3" opacity="0.2">
+                    <animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" repeatCount="indefinite"/>
+                  </circle>
+                </svg>
+              </a>
+              <div class="feed-body">
+                <div class="feed-meta">
+                  <span class="cat" data-i18n="p1_cat">Commercial · United States</span>
+                  <span class="sep" aria-hidden="true"></span>
+                  <span>2026</span>
+                </div>
+                <h3><a href="https://www.rdrightnow.com" target="_blank" rel="noopener" data-i18n="p1_title">R&amp;D Right Now — Production web platform &amp; serverless intake API</a></h3>
+                <p class="body-2" data-i18n="p1_desc">
+                  Multi-page engineering site and serverless Python lead-intake API built for a US technology consultancy on Azure Static Web Apps and Azure Functions. Automated GitHub Actions CI/CD, strict routing, SEO, and automatic mail failover so inbound inquiries never drop even if the API goes down.
+                </p>
+                <div class="feed-foot">
+                  <span class="feed-stack">Azure Static Web Apps · Python Functions · GitHub Actions</span>
+                  <a class="arrow" href="https://www.rdrightnow.com" target="_blank" rel="noopener">
+                    <span data-i18n="link_live">Live site</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Flavor Tree — QR/NFC Tap -> Strict JSON Contract -> Deterministic Drink Match Ranking -->
+            <article class="feed-item" data-tags="ai platforms" data-reveal>
+              <a class="feed-thumb" href="https://flavor-tree-frontend.vercel.app" target="_blank" rel="noopener" aria-label="Flavor Tree NFC and JSON pairing engine diagram">
+                <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
+                  <g class="grid-line">
+                    <path d="M0 54h480M0 108h480M0 162h480M0 216h480"/>
+                    <path d="M60 0v270M120 0v270M180 0v270M240 0v270M300 0v270M360 0v270M420 0v270"/>
+                  </g>
+                  <!-- QR / NFC scan trigger -->
+                  <rect class="stroke" x="28" y="64" width="96" height="142"/>
+                  <text class="lbl" x="45" y="92">QR / NFC</text>
+                  <!-- Pulsing NFC arcs -->
+                  <circle class="fill-red" cx="76" cy="144" r="4"/>
+                  <path class="stroke-red" d="M62 132a18 18 0 0 1 28 0" opacity="0.3">
+                    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/>
+                  </path>
+                  <path class="stroke-red" d="M52 122a30 30 0 0 1 48 0" opacity="0.2">
+                    <animate attributeName="opacity" values="0.15;0.9;0.15" dur="2.2s" begin="0.35s" repeatCount="indefinite"/>
+                  </path>
+                  <text class="lbl-dim" x="44" y="188">DISH IN</text>
+
+                  <!-- Strict JSON Schema Gate -->
+                  <rect class="fill-red-soft" x="164" y="74" width="124" height="122"/>
+                  <rect class="stroke-red" x="164" y="74" width="124" height="122"/>
+                  <text class="lbl-red" x="178" y="102">JSON GATE</text>
+                  <text class="lbl-dim" x="178" y="128">{ dish }</text>
+                  <text class="lbl-dim" x="178" y="150">{ notes }</text>
+                  <text class="lbl-dim" x="178" y="176">PY == TS</text>
+
+                  <!-- Deterministic Match Score Bars -->
+                  <rect class="stroke" x="326" y="64" width="126" height="142"/>
+                  <text class="lbl" x="342" y="92">TOP MATCH</text>
+                  <!-- Bar 1 (Winner) -->
+                  <rect class="fill-dim" x="342" y="108" width="94" height="16"/>
+                  <rect class="fill-red" x="342" y="108" width="84" height="16">
+                    <animate attributeName="width" values="18;84;84;18" dur="3.6s" repeatCount="indefinite"/>
+                  </rect>
+                  <!-- Bar 2 -->
+                  <rect class="fill-dim" x="342" y="136" width="94" height="14"/>
+                  <rect fill="rgba(255,255,255,0.28)" x="342" y="136" width="62" height="14">
+                    <animate attributeName="width" values="14;62;62;14" dur="3.6s" repeatCount="indefinite"/>
+                  </rect>
+                  <!-- Bar 3 -->
+                  <rect class="fill-dim" x="342" y="162" width="94" height="14"/>
+                  <rect fill="rgba(255,255,255,0.16)" x="342" y="162" width="44" height="14">
+                    <animate attributeName="width" values="10;44;44;10" dur="3.6s" repeatCount="indefinite"/>
+                  </rect>
+                  <text class="lbl-red" x="342" y="196">#1 · 96%</text>
+
+                  <path class="stroke-red" d="M124 135h40M288 135h38"/>
+                  <path class="mp" id="mp-flavor" d="M124 135h202"/>
+                  <circle class="flow" r="4.5"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#mp-flavor"/></animateMotion></circle>
+                </svg>
+              </a>
+              <div class="feed-body">
+                <div class="feed-meta">
+                  <span class="cat" data-i18n="p2_cat">Applied AI · B2B Platform</span>
+                  <span class="sep" aria-hidden="true"></span>
+                  <span data-i18n="p2_badge">Top-5 OneIdea 2026 × Efes</span>
+                </div>
+                <h3><a href="https://flavor-tree-frontend.vercel.app" target="_blank" rel="noopener" data-i18n="p2_title">Flavor Tree — Multi-tenant B2B venue platform &amp; deterministic AI engine</a></h3>
+                <p class="body-2" data-i18n="p2_desc">
+                  B2B SaaS layer for hospitality venues with tenant data isolation, QR/NFC guest menus, and a custom matching engine built in both Python and TypeScript with automated parity verification against reference datasets. The LLM layer operates under a strict JSON contract — it parses intent while deterministic rules own every decision. 150+ backend tests.
+                </p>
+                <div class="feed-foot">
+                  <span class="feed-stack">Django REST · Angular 18 · TypeScript · Web NFC · Strict LLM JSON</span>
+                  <a class="arrow" href="https://flavor-tree-frontend.vercel.app" target="_blank" rel="noopener">
+                    <span data-i18n="link_demo">Live demo</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: SMM Radar — Telegram Channels Radar Sweep -> Monday PDF & XLSX Report Generation -->
+            <article class="feed-item" data-tags="platforms" data-reveal>
+              <a class="feed-thumb" href="#contact" aria-label="SMM Radar weekly channel analytics and PDF/XLSX export diagram">
+                <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
+                  <g class="grid-line">
+                    <path d="M0 54h480M0 108h480M0 162h480M0 216h480"/>
+                    <path d="M60 0v270M120 0v270M180 0v270M240 0v270M300 0v270M360 0v270M420 0v270"/>
+                  </g>
+                  <!-- Analytics chart frame -->
+                  <rect class="stroke-dim" x="28" y="46" width="256" height="176"/>
+                  <text class="lbl" x="42" y="72">10 CHANNELS · WEEKLY</text>
+                  <!-- Engagement bars -->
+                  <g class="fill-dim">
+                    <rect x="44" y="152" width="18" height="52"/>
+                    <rect x="72" y="132" width="18" height="72"/>
+                    <rect x="100" y="144" width="18" height="60"/>
+                    <rect x="128" y="112" width="18" height="92"/>
+                    <rect x="156" y="124" width="18" height="80"/>
+                    <rect x="184" y="96" width="18" height="108"/>
+                    <rect x="212" y="108" width="18" height="96"/>
+                    <rect x="240" y="86" width="18" height="118"/>
+                  </g>
+                  <!-- Trend curve -->
+                  <polyline class="stroke-red" points="53,150 81,130 109,142 137,110 165,122 193,94 221,106 249,84"/>
+                  <!-- Sweeping vertical radar scan bar -->
+                  <line x1="44" y1="80" x2="44" y2="206" stroke="#ff2a48" stroke-width="2" opacity="0.85">
+                    <animate attributeName="x1" values="44;262;44" dur="4.2s" repeatCount="indefinite"/>
+                    <animate attributeName="x2" values="44;262;44" dur="4.2s" repeatCount="indefinite"/>
+                  </line>
+
+                  <!-- Connector to exports -->
+                  <path class="stroke-red" d="M284 134h48"/>
+                  <path class="stroke-dim" d="M310 92h22M310 176h22M310 92v84"/>
+
+                  <!-- PDF Output Sheet -->
+                  <rect class="fill-red-soft" x="332" y="54" width="120" height="72"/>
+                  <rect class="stroke-red" x="332" y="54" width="120" height="72"/>
+                  <text class="lbl-red" x="348" y="84">REPORT.PDF</text>
+                  <g class="stroke-dim"><path d="M348 100h74M348 112h50"/></g>
+
+                  <!-- XLSX Output Sheet -->
+                  <rect class="stroke" x="332" y="144" width="120" height="72"/>
+                  <text class="lbl" x="348" y="174">DATA.XLSX</text>
+                  <g class="stroke-dim"><path d="M348 190h84M348 202h64M386 184v24"/></g>
+
+                  <path class="mp" id="mp-smm" d="M284 134h26v-42h22"/>
+                  <circle class="flow" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#mp-smm"/></animateMotion></circle>
+                </svg>
+              </a>
+              <div class="feed-body">
+                <div class="feed-meta">
+                  <span class="cat" data-i18n="p3_cat">SaaS Platform · End-to-End</span>
+                  <span class="sep" aria-hidden="true"></span>
+                  <span data-i18n="p3_badge">18k lines · 703 green tests</span>
+                </div>
+                <h3 data-i18n="p3_title">SMM Radar — Multi-tenant analytics SaaS &amp; crash-safe reporting scheduler</h3>
+                <p class="body-2" data-i18n="p3_desc">
+                  Subscription SaaS that compiles branded weekly PDF and XLSX competitor intelligence reports for agencies across up to 10 public channels per client workspace — zero userbots. Includes tenant isolation, plan limits, rate limiting, and a custom idempotent job scheduler that survives restarts without losing or duplicating deliveries.
+                </p>
+                <div class="feed-foot">
+                  <span class="feed-stack">Django · Playwright · XlsxWriter · SQLite WAL · Docker · Caddy</span>
+                  <a class="arrow" href="#contact" data-open-lead data-lead-context="SMM Radar — code & architecture walkthrough">
+                    <span data-i18n="link_walkthrough">Request walkthrough</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: Support Automation Platform — Live Ticket Stream -> Async WS/OAuth -> SQLite WAL Log -->
+            <article class="feed-item" data-tags="commercial platforms" data-reveal>
+              <a class="feed-thumb" href="#contact" aria-label="Real-time WebSocket ticket queue and OAuth worker diagram">
+                <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
+                  <g class="grid-line">
+                    <path d="M0 54h480M0 108h480M0 162h480M0 216h480"/>
+                    <path d="M60 0v270M120 0v270M180 0v270M240 0v270M300 0v270M360 0v270M420 0v270"/>
+                  </g>
+                  <!-- 3 Incoming Tickets -->
+                  <rect class="stroke" x="28" y="48" width="118" height="44"/>
+                  <text class="lbl" x="42" y="75">#4821</text>
+                  <circle class="fill-red" cx="128" cy="70" r="4">
+                    <animate attributeName="opacity" values="1;0.2;0.2" dur="2.7s" repeatCount="indefinite"/>
+                  </circle>
+
+                  <rect class="stroke" x="28" y="112" width="118" height="44"/>
+                  <text class="lbl" x="42" y="139">#4822</text>
+                  <circle class="fill-red" cx="128" cy="134" r="4">
+                    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.7s" repeatCount="indefinite"/>
+                  </circle>
+
+                  <rect class="stroke" x="28" y="176" width="118" height="44"/>
+                  <text class="lbl" x="42" y="203">#4823</text>
+                  <circle class="fill-red" cx="128" cy="198" r="4">
+                    <animate attributeName="opacity" values="0.2;0.2;1" dur="2.7s" repeatCount="indefinite"/>
+                  </circle>
+
+                  <!-- Routing lines into worker -->
+                  <path class="stroke-dim" d="M146 70h32v64M146 134h32M146 198h32v-64"/>
+
+                  <!-- Async FastAPI WS / OAuth Engine -->
+                  <rect class="fill-red-soft" x="178" y="72" width="128" height="124"/>
+                  <rect class="stroke-red" x="178" y="72" width="128" height="124"/>
+                  <text class="lbl-red" x="194" y="102">FASTAPI WS</text>
+                  <text class="lbl-dim" x="194" y="128">OAUTH · IMAP</text>
+                  <text class="lbl-dim" x="194" y="152">ASYNC QUEUE</text>
+                  <text class="lbl-dim" x="194" y="176">LIVE STREAM</text>
+
+                  <!-- Resolved WAL state -->
+                  <path class="stroke-red" d="M306 134h36"/>
+                  <rect class="stroke" x="342" y="58" width="110" height="152"/>
+                  <text class="lbl" x="356" y="86">WAL LOG</text>
+                  <path class="stroke-red" d="M358 112l5 5 11-11"/>
+                  <path class="stroke-dim" d="M384 112h52"/>
+                  <path class="stroke-red" d="M358 144l5 5 11-11"/>
+                  <path class="stroke-dim" d="M384 144h44"/>
+                  <path class="stroke-red" d="M358 176l5 5 11-11"/>
+                  <path class="stroke-dim" d="M384 176h52"/>
+
+                  <path class="mp" id="mp-ops" d="M146 134h196"/>
+                  <circle class="flow" r="4.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#mp-ops"/></animateMotion></circle>
+                </svg>
+              </a>
+              <div class="feed-body">
+                <div class="feed-meta">
+                  <span class="cat" data-i18n="p4_cat">Commercial · Internal Operations</span>
+                  <span class="sep" aria-hidden="true"></span>
+                  <span data-i18n="p4_badge">~8.2k lines · Solo delivery</span>
+                </div>
+                <h3 data-i18n="p4_title">Real-time support &amp; ticket automation platform</h3>
+                <p class="body-2" data-i18n="p4_desc">
+                  Commercial operations platform delivered solo (~5,400 lines FastAPI backend + ~2,800 lines 7-section TypeScript SPA). Real-time WebSocket event dashboard, async worker pipeline with proactive token refresh, three-service OAuth chains, IMAP OTP ingestion, and concurrent SQLite WAL storage with a dedicated failure audit log.
+                </p>
+                <div class="feed-foot">
+                  <span class="feed-stack">FastAPI · WebSocket · asyncio · SQLite WAL · Vite · TypeScript</span>
+                  <a class="arrow" href="#contact" data-open-lead data-lead-context="Real-time support & ticket automation platform">
+                    <span data-i18n="link_similar">Discuss a similar system</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 5: InVision U — Explainable SHAP Feature Contribution Bars -> Human Panel Final Decision -->
+            <article class="feed-item" data-tags="ai" data-reveal>
+              <a class="feed-thumb" href="https://github.com/overloooooord/indrive/tree/3c30480" target="_blank" rel="noopener" aria-label="InVision U explainable SHAP scoring and human review diagram">
+                <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
+                  <g class="grid-line">
+                    <path d="M0 54h480M0 108h480M0 162h480M0 216h480"/>
+                    <path d="M60 0v270M120 0v270M180 0v270M240 0v270M300 0v270M360 0v270M420 0v270"/>
+                  </g>
+                  <!-- SHAP Explainability Frame -->
+                  <rect class="stroke-dim" x="28" y="46" width="268" height="178"/>
+                  <text class="lbl" x="42" y="72">XGBOOST · SHAP FACTORS</text>
+                  <!-- Zero baseline -->
+                  <line class="stroke-dim dash" x1="146" y1="88" x2="146" y2="206"/>
+
+                  <!-- Positive SHAP bars -->
+                  <text class="lbl-dim" x="42" y="114">GROWTH</text>
+                  <rect class="fill-red" x="146" y="100" width="122" height="16">
+                    <animate attributeName="width" values="24;122;122;24" dur="4s" repeatCount="indefinite"/>
+                  </rect>
+
+                  <text class="lbl-dim" x="42" y="148">ESSAY NLP</text>
+                  <rect fill="rgba(224,16,48,0.68)" x="146" y="134" width="92" height="16">
+                    <animate attributeName="width" values="18;92;92;18" dur="4s" repeatCount="indefinite"/>
+                  </rect>
+
+                  <text class="lbl-dim" x="42" y="182">IMPACT</text>
+                  <rect fill="rgba(255,255,255,0.28)" x="146" y="168" width="66" height="16">
+                    <animate attributeName="width" values="12;66;66;12" dur="4s" repeatCount="indefinite"/>
+                  </rect>
+
+                  <!-- Arrow to Human Admissions Panel -->
+                  <path class="stroke-red" d="M296 135h38"/>
+                  <rect class="fill-red-soft" x="334" y="68" width="118" height="134"/>
+                  <rect class="stroke-red" x="334" y="68" width="118" height="134"/>
+                  <text class="lbl-red" x="350" y="98">PANEL</text>
+                  <text class="lbl" x="350" y="122">REVIEW</text>
+                  <path class="stroke-red" d="M356 154l8 8 18-18"/>
+                  <text class="lbl-dim" x="350" y="188">HUMAN CALL</text>
+
+                  <path class="mp" id="mp-score" d="M296 135h38"/>
+                  <circle class="flow" r="4.5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#mp-score"/></animateMotion></circle>
+                </svg>
+              </a>
+              <div class="feed-body">
+                <div class="feed-meta">
+                  <span class="cat" data-i18n="p5_cat">Applied AI · Decision Systems</span>
+                  <span class="sep" aria-hidden="true"></span>
+                  <span data-i18n="p5_badge">Decentrathon 5.0 Finalist · inDrive Track</span>
+                </div>
+                <h3><a href="https://github.com/overloooooord/indrive/tree/3c30480" target="_blank" rel="noopener" data-i18n="p5_title">InVision U — Explainable AI candidate scoring with human-in-the-loop review</a></h3>
+                <p class="body-2" data-i18n="p5_desc">
+                  Applicant ranking pipeline built for inDrive's youth grant program. Combines essay NLP, XGBoost scoring, SHAP explanations, and a fairness audit focused on growth trajectory rather than starting advantage — paired with a review queue so human admissions panels always keep the final decision.
+                </p>
+                <div class="feed-foot">
+                  <span class="feed-stack">Django REST · PostgreSQL · XGBoost · SHAP · aiogram</span>
+                  <a class="arrow" href="https://github.com/overloooooord/indrive/tree/3c30480" target="_blank" rel="noopener">
+                    <span data-i18n="link_source">Source code</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="small mt-l" data-reveal data-i18n-html="work_footnote">
+            Also built commercial conversion-tracked web platforms (<a class="link-u" href="https://www.financebridge.kz" target="_blank" rel="noopener">financebridge.kz</a> with server-side Events API), edge OpenCV store footfall counters, and multi-exchange orderbook scanners. Private repositories are walked through live on a call.
+          </p>
+        </div>
+      </section>
+
+      <!-- What I build -->
+      <section class="section bordered" id="capabilities">
+        <div class="wrap">
+          <div data-reveal>
+            <p class="tick" data-i18n="cap_tick">What I build</p>
+            <h2 class="h-section mt-s" data-i18n="cap_title">Four engagements I take on</h2>
+            <p class="lede mt-s" style="max-width: 62ch;" data-i18n="cap_lede">
+              Not brochure templates and not bloated agency decks. Software that connects to your data, handles real load, and stays readable after handoff.
+            </p>
+          </div>
+
+          <dl class="deflist mt-l" data-reveal>
+            <div>
+              <dt><span class="idx">01</span><span data-i18n="cap_1_t">Production backends &amp; APIs</span></dt>
+              <dd>
+                <span data-i18n="cap_1_d">Database schemas, multi-tenant isolation, REST &amp; WebSocket APIs, auth flows, rate limiting, and background job queues engineered from day one so mobile apps and third-party partners can plug in cleanly.</span>
+                <span class="sub-stack">Python · Django / DRF · FastAPI · PostgreSQL · Redis · JWT / OAuth</span>
+              </dd>
+            </div>
+            <div>
+              <dt><span class="idx">02</span><span data-i18n="cap_2_t">Internal ops &amp; workflow automation</span></dt>
+              <dd>
+                <span data-i18n="cap_2_d">Replacing fragile spreadsheets, manual copy-paste routines, and scripts running on one laptop with reliable dashboards, idempotent schedulers, automated PDF/XLSX reporting, and API/webhook pipelines.</span>
+                <span class="sub-stack">React · Angular · TypeScript · Playwright · WebSockets · IMAP / Telegram API</span>
+              </dd>
+            </div>
+            <div>
+              <dt><span class="idx">03</span><span data-i18n="cap_3_t">Deterministic applied AI</span></dt>
+              <dd>
+                <span data-i18n="cap_3_d">Wiring LLMs and ML scoring into real business processes behind strict JSON schemas, deterministic validation, audit trails, and human review gates — so models never silently make unverified decisions.</span>
+                <span class="sub-stack">Claude / OpenAI APIs · Structured JSON contracts · XGBoost · SHAP · Evaluation suites</span>
+              </dd>
+            </div>
+            <div>
+              <dt><span class="idx">04</span><span data-i18n="cap_4_t">Launch, tracking &amp; legacy rescue</span></dt>
+              <dd>
+                <span data-i18n="cap_4_d">Stepping into inherited or half-finished codebases, writing test coverage around critical paths, setting up server-side ad conversion tracking, Docker/CI/CD deployment, and leaving clear documentation.</span>
+                <span class="sub-stack">Docker · Linux · Nginx · Azure · Vercel · GitHub Actions · Server-side Events API</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- How I work -->
+      <section class="section bordered" id="process">
+        <div class="wrap">
+          <div data-reveal>
+            <p class="tick" data-i18n="proc_tick">How I work</p>
+            <h2 class="h-section mt-s" data-i18n="proc_title">No black boxes, no disappearing acts</h2>
+          </div>
+
+          <div class="split mt-l">
+            <div data-reveal>
+              <div class="step">
+                <span class="step-n">01</span>
+                <div>
+                  <h3 data-i18n="step_1_t">Architecture before code</h3>
+                  <p class="body-2" data-i18n="step_1_d">We clarify the business workflow, map the database schema, endpoints, and failure cases, and lock scope and pricing in writing before line one is written.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">02</span>
+                <div>
+                  <h3 data-i18n="step_2_t">Working builds every week</h3>
+                  <p class="body-2" data-i18n="step_2_d">You see deployed progress at the end of every milestone instead of waiting a month for a surprise reveal. Adjustments happen while they are cheap.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">03</span>
+                <div>
+                  <h3 data-i18n="step_3_t">Tests &amp; production deployment</h3>
+                  <p class="body-2" data-i18n="step_3_d">Critical logic gets automated tests. Deployment includes Docker/CI setup, SSL, backups, and fallback handling so the system does not collapse on Friday night.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-n">04</span>
+                <div>
+                  <h3 data-i18n="step_4_t">Clean handoff or retainer</h3>
+                  <p class="body-2" data-i18n="step_4_d">You own the repository, infrastructure, and documentation. Another engineer can pick it up tomorrow — or I stay on for ongoing iterations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div data-reveal>
+              <ul class="checklist">
+                <li data-i18n-html="chk_1"><strong>Direct to the engineer building it.</strong> No sales layers, no junior hand-off after the kickoff call.</li>
+                <li data-i18n-html="chk_2"><strong>Automated tests as standard.</strong> 700+ and 250+ test suites in my own products because unverified refactors cost more than tests.</li>
+                <li data-i18n-html="chk_3"><strong>Honest scoping.</strong> If a problem does not need AI or a custom backend, I will tell you on the first call before you spend money on it.</li>
+                <li data-i18n-html="chk_4"><strong>Timezone overlap.</strong> Based in Almaty (UTC+5) with active daily overlap for US and European teams.</li>
+              </ul>
+
+              <dl class="stack-list mt-l">
+                <div><dt data-i18n="st_lang">Languages</dt><dd>Python · TypeScript · JavaScript · SQL · Java · C++</dd></div>
+                <div><dt data-i18n="st_back">Backend</dt><dd>Django · DRF · FastAPI · asyncio · WebSocket · Celery/Schedulers</dd></div>
+                <div><dt data-i18n="st_front">Frontend</dt><dd>React 19 · Angular 18 · Next.js · Vite · HTML/CSS</dd></div>
+                <div><dt data-i18n="st_infra">Data &amp; Infra</dt><dd>PostgreSQL · Redis · SQLite WAL · Docker · Linux · Nginx · Azure · Vercel</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact / Lead Capture -->
+      <section class="band-dark contact-band" id="contact">
+        <div class="wrap">
+          <div data-reveal>
+            <p class="tick" data-i18n="ct_tick">Contact</p>
+            <h2 class="h-section mt-s" data-i18n="ct_title">Describe the problem, not a 20-page spec</h2>
+            <p class="lede mt-s" style="max-width: 60ch;" data-i18n="ct_lede">
+              Tell me what you need built, automated, or fixed in a few sentences. I will reply personally within one business day with first questions and a realistic range.
+            </p>
+          </div>
+
+          <div class="split mt-l">
+            <form class="form" id="inquiry-form" data-lead-form data-source="Contact form" novalidate data-reveal>
+              <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="grid-2-form">
+                <div class="field">
+                  <label for="f-contact"><span data-i18n="lbl_email">Telegram, WhatsApp, or Email</span> <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="f-contact" name="contact" type="text" autocomplete="email" placeholder="@username or name@company.com" required />
+                </div>
+                <div class="field">
+                  <label for="f-name" data-i18n="lbl_name_opt">Name / Company (optional)</label>
+                  <input class="input" id="f-name" name="name" type="text" autocomplete="name" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-message"><span data-i18n="lbl_msg">What do you need built or fixed?</span> <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="textarea" id="f-message" name="message" required
+                  placeholder="Example: our ops team spends 10 hours a week reconciling exports across three tools, and we need a clean backend + dashboard in 3–4 weeks."></textarea>
+                <span class="hint" data-i18n="lbl_hint">1–2 sentences is enough. No credentials or NDA material needed here.</span>
+              </div>
+
+              <div class="row">
+                <button class="btn btn-red" type="submit">
+                  <span data-i18n="btn_send">Send inquiry</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <a class="btn btn-ghost" href="https://t.me/dreamdrainer" target="_blank" rel="noopener">
+                  <span data-i18n="btn_tg_direct">Message on Telegram</span>
+                </a>
+              </div>
+
+              <div class="form-note" data-form-note hidden></div>
+            </form>
+
+            <div data-reveal>
+              <div class="direct-box">
+                <h3 class="h-card" data-i18n="dir_title">Direct contact</h3>
+                <dl class="deflist">
+                  <div>
+                    <dt data-i18n="dir_email">Email</dt>
+                    <dd><a class="arrow" href="mailto:kk.abutalifuly@icloud.com">kk.abutalifuly@icloud.com</a></dd>
+                  </div>
+                  <div>
+                    <dt>Telegram</dt>
+                    <dd><a class="arrow" href="https://t.me/dreamdrainer" target="_blank" rel="noopener">@dreamdrainer</a></dd>
+                  </div>
+                  <div>
+                    <dt>GitHub</dt>
+                    <dd><a class="arrow" href="https://github.com/overloooooord" target="_blank" rel="noopener">github.com/overloooooord</a></dd>
+                  </div>
+                  <div>
+                    <dt>LinkedIn</dt>
+                    <dd><a class="arrow" href="https://www.linkedin.com/in/yeraly-klim-9a1233453/" target="_blank" rel="noopener">Yeraly Abutalifuly</a></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="dir_tz">Coverage</dt>
+                    <dd data-i18n="dir_tz_v">Almaty (UTC+5) · remote worldwide</dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="dir_lang">Languages</dt>
+                    <dd data-i18n="dir_lang_v">English · Russian · Kazakh</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="next-box">
+                <h3 class="h-card" data-i18n="next_title">What happens next</h3>
+                <div class="step">
+                  <span class="step-n">01</span>
+                  <div>
+                    <h4 data-i18n="n1_t">Written reply within 24 hours</h4>
+                    <p class="body-2" data-i18n="n1_d">Direct response from me with concrete technical questions — no scripted discovery fluff.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <span class="step-n">02</span>
+                  <div>
+                    <h4 data-i18n="n2_t">30-minute architecture call</h4>
+                    <p class="body-2" data-i18n="n2_d">We walk through your workflow or existing repo. I show live code from comparable systems.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <span class="step-n">03</span>
+                  <div>
+                    <h4 data-i18n="n3_t">Short written proposal</h4>
+                    <p class="body-2" data-i18n="n3_d">Clear scope, architecture outline, timeline, and cost — plus what is intentionally left out.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compact Footer -->
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© <span id="year">2026</span> <span data-i18n="footer_brand">Yeraly Abutalifuly · Backend &amp; Systems Engineering</span></span>
+        <div class="footer-links">
+          <a href="https://github.com/overloooooord" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/yeraly-klim-9a1233453/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://t.me/dreamdrainer" target="_blank" rel="noopener">Telegram</a>
+          <a href="mailto:kk.abutalifuly@icloud.com">kk.abutalifuly@icloud.com</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Instant Quick-Lead Modal (2 required fields — zero friction from anywhere on page) -->
+  <div class="lead-modal" id="lead-modal" role="dialog" aria-modal="true" aria-labelledby="lead-modal-title" hidden>
+    <div class="lead-dialog">
+      <div class="lead-head">
+        <div>
+          <h3 class="h-card" id="lead-modal-title" data-i18n="mod_title">Quick project inquiry</h3>
+          <p class="small mt-s" style="margin-top:6px;" data-i18n="mod_sub">Leave a contact and 1–2 lines about the task. Goes straight to my Telegram.</p>
+        </div>
+        <button class="lead-close" type="button" data-close-lead aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="lead-context" id="lead-modal-context" hidden></div>
+
+      <form class="form mt-m" id="quick-lead-form" data-lead-form data-source="Quick modal" novalidate>
+        <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="context" id="q-context" value="" />
+        <div class="field">
+          <label for="q-contact"><span data-i18n="lbl_email">Telegram, WhatsApp, or Email</span> <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="q-contact" name="contact" type="text" placeholder="@username or name@company.com" required />
+        </div>
+        <div class="field">
+          <label for="q-message"><span data-i18n="lbl_msg">What do you need built or fixed?</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="q-message" name="message" style="min-height:96px;" required
+            placeholder="e.g. FastAPI backend + dashboard, 3-week launch"></textarea>
+        </div>
+        <div class="field">
+          <label for="q-name" data-i18n="lbl_name_opt">Name / Company (optional)</label>
+          <input class="input" id="q-name" name="name" type="text" />
+        </div>
+        <button class="btn btn-red" type="submit" style="width:100%;">
+          <span data-i18n="btn_send">Send inquiry</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <div class="form-note" data-form-note hidden></div>
+      </form>
+
+      <div class="lead-modal-foot">
+        <span data-i18n="mod_or">Prefer direct chat?</span>
+        <a class="arrow" href="https://t.me/dreamdrainer" target="_blank" rel="noopener">
+          <span>@dreamdrainer</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Vercel Serverless Function endpoint — keeps TG_BOT_TOKEN secret on server */
+  window.LEAD_CONFIG = {
+    apiUrl: '/api/lead'
+  };
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* --- 1. Translations (EN default for US ads/Explee; ?lang=ru for RU/KZ ads) --- */
+  var I18N = {
+    en: {
+      skip: 'Skip to content',
+      brand: 'Yeraly Abutalifuly',
+      nav_work: 'Work',
+      nav_cap: 'What I build',
+      nav_proc: 'How I work',
+      nav_contact: 'Contact',
+      cta_header: 'Discuss a project',
+      hero_kicker_1: 'Yeraly Abutalifuly',
+      hero_kicker_2: 'Backend, Internal Platforms & Applied AI',
+      hero_title: 'Software built to survive production, not just a demo.',
+      hero_lede: 'I design, build, and deploy production backends, internal operations platforms, and deterministic AI workflows from scratch — architecture, database schema, automated tests, and server deployment handled end to end. Delivered for companies in the United States and Kazakhstan.',
+      hero_cta_1: 'Discuss a project',
+      hero_cta_2: 'Selected work',
+      frame_l: 'Yeraly Abutalifuly',
+      meta_1: '<strong>Stack:</strong> Python · Django · FastAPI · TypeScript · PostgreSQL · Docker',
+      meta_2: '<strong>Base:</strong> Almaty (UTC+5) · remote overlap with US &amp; EU',
+      meta_3: '<strong>Format:</strong> Fixed milestones or monthly retainer',
+      stat_1_l: 'Years shipping commercial software',
+      stat_1_n: 'Greenfield systems & legacy rescue',
+      stat_2_l: 'Automated tests in one SaaS product',
+      stat_2_n: 'Built to extend without rewrites',
+      stat_3_l: 'Production clients delivered',
+      stat_3_n: 'Direct engineer-to-founder workflow',
+      stat_4_l: 'Typical first production release',
+      stat_4_n: 'Working software every iteration',
+      work_tick: 'Selected work',
+      work_title: 'Systems shipped to production',
+      f_all: 'All',
+      f_comm: 'Commercial',
+      f_plat: 'Platforms',
+      f_ai: 'Applied AI',
+      p1_cat: 'Commercial · United States',
+      p1_title: 'R&D Right Now — Production web platform & serverless intake API',
+      p1_desc: 'Multi-page engineering site and serverless Python lead-intake API built for a US technology consultancy on Azure Static Web Apps and Azure Functions. Automated GitHub Actions CI/CD, strict routing, SEO, and automatic mail failover so inbound inquiries never drop even if the API goes down.',
+      p2_cat: 'Applied AI · B2B Platform',
+      p2_badge: 'Top-5 OneIdea 2026 × Efes',
+      p2_title: 'Flavor Tree — Multi-tenant B2B venue platform & deterministic AI engine',
+      p2_desc: 'B2B SaaS layer for hospitality venues with tenant data isolation, QR/NFC guest menus, and a custom matching engine built in both Python and TypeScript with automated parity verification against reference datasets. The LLM layer operates under a strict JSON contract — it parses intent while deterministic rules own every decision. 150+ backend tests.',
+      p3_cat: 'SaaS Platform · End-to-End',
+      p3_badge: '18k lines · 703 green tests',
+      p3_title: 'SMM Radar — Multi-tenant analytics SaaS & crash-safe reporting scheduler',
+      p3_desc: 'Subscription SaaS that compiles branded weekly PDF and XLSX competitor intelligence reports for agencies across up to 10 public channels per client workspace — zero userbots. Includes tenant isolation, plan limits, rate limiting, and a custom idempotent job scheduler that survives restarts without losing or duplicating deliveries.',
+      p4_cat: 'Commercial · Internal Operations',
+      p4_badge: '~8.2k lines · Solo delivery',
+      p4_title: 'Real-time support & ticket automation platform',
+      p4_desc: 'Commercial operations platform delivered solo (~5,400 lines FastAPI backend + ~2,800 lines 7-section TypeScript SPA). Real-time WebSocket event dashboard, async worker pipeline with proactive token refresh, three-service OAuth chains, IMAP OTP ingestion, and concurrent SQLite WAL storage with a dedicated failure audit log.',
+      p5_cat: 'Applied AI · Decision Systems',
+      p5_badge: 'Decentrathon 5.0 Finalist · inDrive Track',
+      p5_title: 'InVision U — Explainable AI candidate scoring with human-in-the-loop review',
+      p5_desc: 'Applicant ranking pipeline built for inDrive\'s youth grant program. Combines essay NLP, XGBoost scoring, SHAP explanations, and a fairness audit focused on growth trajectory rather than starting advantage — paired with a review queue so human admissions panels always keep the final decision.',
+      link_live: 'Live site',
+      link_demo: 'Live demo',
+      link_walkthrough: 'Request walkthrough',
+      link_similar: 'Discuss a similar system',
+      link_source: 'Source code',
+      work_footnote: 'Also built commercial conversion-tracked web platforms (<a class="link-u" href="https://www.financebridge.kz" target="_blank" rel="noopener">financebridge.kz</a> with server-side Events API), edge OpenCV store footfall counters, and multi-exchange orderbook scanners. Private repositories are walked through live on a call.',
+      cap_tick: 'What I build',
+      cap_title: 'Four engagements I take on',
+      cap_lede: 'Not brochure templates and not bloated agency decks. Software that connects to your data, handles real load, and stays readable after handoff.',
+      cap_1_t: 'Production backends & APIs',
+      cap_1_d: 'Database schemas, multi-tenant isolation, REST & WebSocket APIs, auth flows, rate limiting, and background job queues engineered from day one so mobile apps and third-party partners can plug in cleanly.',
+      cap_2_t: 'Internal ops & workflow automation',
+      cap_2_d: 'Replacing fragile spreadsheets, manual copy-paste routines, and scripts running on one laptop with reliable dashboards, idempotent schedulers, automated PDF/XLSX reporting, and API/webhook pipelines.',
+      cap_3_t: 'Deterministic applied AI',
+      cap_3_d: 'Wiring LLMs and ML scoring into real business processes behind strict JSON schemas, deterministic validation, audit trails, and human review gates — so models never silently make unverified decisions.',
+      cap_4_t: 'Launch, tracking & legacy rescue',
+      cap_4_d: 'Stepping into inherited or half-finished codebases, writing test coverage around critical paths, setting up server-side ad conversion tracking, Docker/CI/CD deployment, and leaving clear documentation.',
+      proc_tick: 'How I work',
+      proc_title: 'No black boxes, no disappearing acts',
+      step_1_t: 'Architecture before code',
+      step_1_d: 'We clarify the business workflow, map the database schema, endpoints, and failure cases, and lock scope and pricing in writing before line one is written.',
+      step_2_t: 'Working builds every week',
+      step_2_d: 'You see deployed progress at the end of every milestone instead of waiting a month for a surprise reveal. Adjustments happen while they are cheap.',
+      step_3_t: 'Tests & production deployment',
+      step_3_d: 'Critical logic gets automated tests. Deployment includes Docker/CI setup, SSL, backups, and fallback handling so the system does not collapse on Friday night.',
+      step_4_t: 'Clean handoff or retainer',
+      step_4_d: 'You own the repository, infrastructure, and documentation. Another engineer can pick it up tomorrow — or I stay on for ongoing iterations.',
+      chk_1: '<strong>Direct to the engineer building it.</strong> No sales layers, no junior hand-off after the kickoff call.',
+      chk_2: '<strong>Automated tests as standard.</strong> 700+ and 250+ test suites in my own products because unverified refactors cost more than tests.',
+      chk_3: '<strong>Honest scoping.</strong> If a problem does not need AI or a custom backend, I will tell you on the first call before you spend money on it.',
+      chk_4: '<strong>Timezone overlap.</strong> Based in Almaty (UTC+5) with active daily overlap for US and European teams.',
+      st_lang: 'Languages',
+      st_back: 'Backend',
+      st_front: 'Frontend',
+      st_infra: 'Data & Infra',
+      ct_tick: 'Contact',
+      ct_title: 'Describe the problem, not a 20-page spec',
+      ct_lede: 'Tell me what you need built, automated, or fixed in a few sentences. I will reply personally within one business day with first questions and a realistic range.',
+      lbl_name_opt: 'Name / Company (optional)',
+      lbl_email: 'Telegram, WhatsApp, or Email',
+      lbl_msg: 'What do you need built or fixed?',
+      ph_contact: '@username or name@company.com',
+      ph_msg: 'Example: our ops team spends 10 hours a week reconciling exports across three tools, and we need a clean backend + dashboard in 3–4 weeks.',
+      ph_q_msg: 'e.g. FastAPI backend + dashboard, 3-week launch',
+      lbl_hint: '1–2 sentences is enough. No credentials or NDA material needed here.',
+      btn_send: 'Send inquiry',
+      btn_sending: 'Sending…',
+      btn_tg_direct: 'Message on Telegram',
+      mod_title: 'Quick project inquiry',
+      mod_sub: 'Leave a contact and 1–2 lines about the task. Goes straight to my Telegram.',
+      mod_or: 'Prefer direct chat?',
+      dir_title: 'Direct contact',
+      dir_email: 'Email',
+      dir_tz: 'Coverage',
+      dir_tz_v: 'Almaty (UTC+5) · remote worldwide',
+      dir_lang: 'Languages',
+      dir_lang_v: 'English · Russian · Kazakh',
+      next_title: 'What happens next',
+      n1_t: 'Written reply within 24 hours',
+      n1_d: 'Direct response from me with concrete technical questions — no scripted discovery fluff.',
+      n2_t: '30-minute architecture call',
+      n2_d: 'We walk through your workflow or existing repo. I show live code from comparable systems.',
+      n3_t: 'Short written proposal',
+      n3_d: 'Clear scope, architecture outline, timeline, and cost — plus what is intentionally left out.',
+      footer_brand: 'Yeraly Abutalifuly · Backend & Systems Engineering',
+      err_req: 'Please leave your contact (Telegram, WhatsApp, or email) and 1–2 lines about the task.',
+      msg_ready: 'Could not reach the bot right now — please message directly on <a class="link-u" href="https://t.me/dreamdrainer" target="_blank" rel="noopener">@dreamdrainer</a> or email <a class="link-u" href="mailto:kk.abutalifuly@icloud.com">kk.abutalifuly@icloud.com</a>.',
+      msg_sent: 'Sent straight to Telegram. I will reply personally within one business day.'
+    },
+    ru: {
+      skip: 'Перейти к содержимому',
+      brand: 'Ералы Абуталифулы',
+      nav_work: 'Проекты',
+      nav_cap: 'Что делаю',
+      nav_proc: 'Как работаю',
+      nav_contact: 'Контакты',
+      cta_header: 'Обсудить задачу',
+      hero_kicker_1: 'Ералы Абуталифулы',
+      hero_kicker_2: 'Бэкенд, внутренние платформы и прикладной AI',
+      hero_title: 'Системы, которые держат прод, а не просто красивое демо.',
+      hero_lede: 'Проектирую, разрабатываю и запускаю в продакшн бэкенды, внутренние операционные платформы и предсказуемые AI-пайплайны с нуля — архитектура, схема БД, автотесты и деплой на сервер под ключ. Реализованные коммерческие проекты для компаний из США и Казахстана.',
+      hero_cta_1: 'Обсудить задачу',
+      hero_cta_2: 'Проекты',
+      frame_l: 'Ералы Абуталифулы',
+      meta_1: '<strong>Стек:</strong> Python · Django · FastAPI · TypeScript · PostgreSQL · Docker',
+      meta_2: '<strong>Локация:</strong> Алматы (UTC+5) · удалённо по времени США, ЕС и СНГ',
+      meta_3: '<strong>Формат:</strong> Фиксированные этапы или ежемесячное сопровождение',
+      stat_1_l: 'Года коммерческой разработки',
+      stat_1_n: 'Системы с нуля и разбор legacy',
+      stat_2_l: 'Автотеста в одном собственном SaaS',
+      stat_2_n: 'Код развивается без переписывания',
+      stat_3_l: 'Боевые проекты для клиентов',
+      stat_3_n: 'Прямая работа с инженером без посредников',
+      stat_4_l: 'Обычный срок первого релиза в прод',
+      stat_4_n: 'Рабочая сборка в конце каждой итерации',
+      work_tick: 'Проекты',
+      work_title: 'Системы, доведённые до продакшна',
+      f_all: 'Все',
+      f_comm: 'Коммерческие',
+      f_plat: 'Платформы',
+      f_ai: 'Прикладной AI',
+      p1_cat: 'Коммерческий · США',
+      p1_title: 'R&D Right Now — Боевой сайт и бессерверный API заявок',
+      p1_desc: 'Многостраничный инженерный сайт и бессерверный обработчик заявок на Python для IT-консалтинга из США на Azure Static Web Apps и Azure Functions. Автодеплой через GitHub Actions, маршрутизация, SEO и резервный почтовый сценарий, чтобы заявки не терялись даже при недоступном API.',
+      p2_cat: 'Прикладной AI · B2B-платформа',
+      p2_badge: 'Top-5 OneIdea 2026 × Efes',
+      p2_title: 'Flavor Tree — Мультитенантная B2B-платформа и детерминированный AI-движок',
+      p2_desc: 'B2B SaaS для заведений с изоляцией данных клиентов, QR/NFC-меню и собственным алгоритмом подбора в двух реализациях (Python и TypeScript) с автопроверкой идентичности на эталонных данных. LLM работает по строгому JSON-контракту: разбирает запрос, но решения принимает детерминированный движок. 150+ бэкенд-тестов.',
+      p3_cat: 'SaaS-платформа · Под ключ',
+      p3_badge: '18 тыс. строк · 703 зелёных теста',
+      p3_title: 'SMM Radar — Аналитический SaaS и отказоустойчивый планировщик отчётов',
+      p3_desc: 'Подписной сервис, который каждый понедельник собирает брендированные PDF и XLSX отчёты по конкурентам до 10 публичных Telegram-каналов на клиента — без юзерботов. Изоляция рабочих пространств, тарифы, лимиты и идемпотентный планировщик задач, переживающий перезапуск без потерь и дублей.',
+      p4_cat: 'Коммерческий · Внутренние операции',
+      p4_badge: '~8 200 строк · Единственный разработчик',
+      p4_title: 'Платформа автоматизации поддержки в реальном времени',
+      p4_desc: 'Внутренняя операционная система, сданная под ключ (~5 400 строк бэкенда на FastAPI и ~2 800 строк 7-раздельного SPA на TypeScript). Дашборд на WebSocket, асинхронный конвейер с упреждающим обновлением токенов, цепочка OAuth между тремя сервисами, приём кодов по IMAP и SQLite WAL с журналом инцидентов.',
+      p5_cat: 'Прикладной AI · Системы принятия решений',
+      p5_badge: 'Финал Decentrathon 5.0 · Трек inDrive',
+      p5_title: 'InVision U — Объяснимый AI-скоринг кандидатов с проверкой человеком',
+      p5_desc: 'Система ранжирования заявок для молодёжного гранта inDrive. NLP-разбор эссе, скоринг на XGBoost, объяснения SHAP и аудит справедливости по траектории роста, а не стартовому преимуществу — с интерфейсом ручной проверки, где финальное решение всегда остаётся за комиссией.',
+      link_live: 'Открыть сайт',
+      link_demo: 'Живое демо',
+      link_walkthrough: 'Показать на звонке',
+      link_similar: 'Обсудить похожую задачу',
+      link_source: 'Исходный код',
+      work_footnote: 'Также реализованы коммерческие лендинги с серверным трекингом конверсий (<a class="link-u" href="https://www.financebridge.kz" target="_blank" rel="noopener">financebridge.kz</a> + Events API), локальный подсчёт посетителей на OpenCV и сканер стаканов по криптобиржам. Приватные репозитории показываю вживую на созвоне.',
+      cap_tick: 'Что я делаю',
+      cap_title: 'Четыре типа задач, которые беру в работу',
+      cap_lede: 'Не шаблонные визитки и не агентские презентации. Системы, которые работают с реальными данными, держат нагрузку и остаются понятными после передачи.',
+      cap_1_t: 'Боевые бэкенды и API',
+      cap_1_d: 'Схема базы данных, изоляция клиентов, REST и WebSocket API, авторизация, rate limiting и фоновые очереди — с архитектурой, к которой завтра спокойно подключатся мобильное приложение и партнёры.',
+      cap_2_t: 'Внутренние панели и автоматизация',
+      cap_2_d: 'Замена хрупких таблиц, ручной сверки и скриптов «на одном ноутбуке» на быстрые веб-кабинеты, отказоустойчивые планировщики, автоотчёты в PDF/XLSX и интеграции с внешними API.',
+      cap_3_t: 'Предсказуемый прикладной AI',
+      cap_3_d: 'Встраивание LLM и ML-скоринга в реальные бизнес-процессы через строгие JSON-контракты, детерминированную валидацию, аудит и ручную проверку — без галлюцинаций в критичных решениях.',
+      cap_4_t: 'Запуск, аналитика и разбор legacy',
+      cap_4_d: 'Подхватываю существующий или недоделанный код, закрываю критичную логику тестами, настраиваю серверный трекинг конверсий, Docker/CI/CD деплой и передаю нормальную документацию.',
+      proc_tick: 'Как работаю',
+      proc_title: 'Без чёрного ящика и пропаданий',
+      step_1_t: 'Архитектура до первой строки кода',
+      step_1_d: 'Разбираем бизнес-процесс, проектируем схему БД, эндпоинты и точки отказов, фиксируем объём работ, сроки и стоимость письменно до старта разработки.',
+      step_2_t: 'Рабочие сборки каждую неделю',
+      step_2_d: 'Вы видите живой прогресс на стенде после каждого этапа, а не через месяц. Правки вносятся по ходу, пока это дёшево.',
+      step_3_t: 'Тесты и боевой деплой',
+      step_3_d: 'Критичная логика покрывается автотестами. Запуск включает Docker/CI, SSL, бэкапы и резервные сценарии, чтобы сервер не падал вечером в пятницу.',
+      step_4_t: 'Чистая передача или сопровождение',
+      step_4_d: 'Репозиторий, инфраструктура и документация полностью ваши. Проект сможет подхватить любой инженер — либо я остаюсь на развитие.',
+      chk_1: '<strong>Напрямую с инженером.</strong> Без менеджеров-переводчиков и передачи джуну после первого звонка.',
+      chk_2: '<strong>Автотесты по умолчанию.</strong> 700+ и 250+ тестов в собственных проектах, потому что баги в проде стоят дороже тестов.',
+      chk_3: '<strong>Честная оценка.</strong> Если задаче не нужен AI или кастомный бэкенд, скажу прямо на созвоне до оплаты.',
+      chk_4: '<strong>Удобное пересечение по времени.</strong> Алматы (UTC+5) — комфортно работаю с командами из США, Европы и СНГ.',
+      st_lang: 'Языки',
+      st_back: 'Бэкенд',
+      st_front: 'Фронтенд',
+      st_infra: 'Данные и инфра',
+      ct_tick: 'Контакты',
+      ct_title: 'Опишите задачу, ТЗ на 20 страниц не нужно',
+      ct_lede: 'Напишите в нескольких предложениях, что нужно построить, автоматизировать или починить. Отвечу лично в течение рабочего дня с первыми вопросами и вилкой по срокам и бюджету.',
+      lbl_name_opt: 'Имя / компания (необязательно)',
+      lbl_email: 'Telegram, WhatsApp или Email',
+      lbl_msg: 'Что нужно сделать или починить?',
+      ph_contact: '@username или name@company.com',
+      ph_msg: 'Например: команда тратит 10 часов в неделю на ручную сводку выгрузок из трёх сервисов, нужен нормальный бэкенд и кабинет за 3–4 недели.',
+      ph_q_msg: 'Например: FastAPI бэкенд + админка, запуск за 3 недели',
+      lbl_hint: 'Хватит 1–2 предложений. Пароли и данные под NDA здесь не нужны.',
+      btn_send: 'Отправить заявку',
+      btn_sending: 'Отправляю…',
+      btn_tg_direct: 'Написать в Telegram',
+      mod_title: 'Быстрая заявка',
+      mod_sub: 'Оставьте контакт и 1–2 строки о задаче — сообщение сразу придёт мне в Telegram.',
+      mod_or: 'Удобнее сразу в личку?',
+      dir_title: 'Прямые контакты',
+      dir_email: 'Почта',
+      dir_tz: 'Формат',
+      dir_tz_v: 'Алматы (UTC+5) · удалённо по миру',
+      dir_lang: 'Языки',
+      dir_lang_v: 'Русский · English · Қазақша',
+      next_title: 'Что будет дальше',
+      n1_t: 'Ответ в течение 24 часов',
+      n1_d: 'Лично отвечаю с конкретными техническими вопросами — без заученных скриптов продаж.',
+      n2_t: 'Созвон на 30 минут',
+      n2_d: 'Разбираем процесс или текущий репозиторий. Показываю живой код похожих систем прямо на звонке.',
+      n3_t: 'Короткое письменное предложение',
+      n3_d: 'Архитектура, этапы, сроки, стоимость и что осознанно вынесено за рамки первого релиза.',
+      footer_brand: 'Ералы Абуталифулы · Бэкенд и архитектура платформ',
+      err_req: 'Оставьте контакт (Telegram, WhatsApp или email) и 1–2 строки о задаче.',
+      msg_ready: 'Не удалось доставить в бота прямо сейчас — напишите напрямую в <a class="link-u" href="https://t.me/dreamdrainer" target="_blank" rel="noopener">@dreamdrainer</a> или на <a class="link-u" href="mailto:kk.abutalifuly@icloud.com">kk.abutalifuly@icloud.com</a>.',
+      msg_sent: 'Заявка ушла в Telegram. Отвечу лично в течение рабочего дня.'
+    }
+  };
+
+  var currentLang = 'en';
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    var dict = I18N[lang];
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) {
+        if (dict[k].indexOf('<strong>') !== -1) el.innerHTML = dict[k];
+        else el.textContent = dict[k];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+
+    var msgEl = document.getElementById('f-message');
+    if (msgEl && dict.ph_msg) msgEl.setAttribute('placeholder', dict.ph_msg);
+    var qMsgEl = document.getElementById('q-message');
+    if (qMsgEl && dict.ph_q_msg) qMsgEl.setAttribute('placeholder', dict.ph_q_msg);
+    ['f-contact', 'q-contact'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && dict.ph_contact) el.setAttribute('placeholder', dict.ph_contact);
+    });
+
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === lang));
+    });
+
+    try {
+      var url = new URL(window.location.href);
+      if (lang === 'en') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', lang);
+      window.history.replaceState({}, '', url.toString());
+    } catch (_) {}
+  }
+
+  (function initLang() {
+    var startLang = 'en';
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ru' || q === 'en') startLang = q;
+    } catch (_) {}
+    applyLang(startLang);
+
+    document.querySelectorAll('[data-lang]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-lang'));
+      });
+    });
+  })();
+
+  /* --- 2. Mobile nav & header scroll state --- */
+  (function nav() {
+    var burger = document.querySelector('[data-burger]');
+    var menu = document.getElementById('site-nav');
+    if (!burger || !menu) return;
+
+    function setOpen(open) {
+      burger.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+    }
+
+    burger.addEventListener('click', function () {
+      setOpen(burger.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) setOpen(false);
+    });
+  })();
+
+  (function header() {
+    var el = document.querySelector('[data-header]');
+    if (!el) return;
+    var ticking = false;
+    function update() {
+      el.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  })();
+
+  /* --- 3. Active section nav highlight --- */
+  (function activeNav() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#site-nav a[href^="#"]'));
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = '#' + entry.target.id;
+        links.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('href') === id);
+        });
+      });
+    }, { rootMargin: '-32% 0px -56% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { io.observe(s); });
+
+    window.addEventListener('scroll', function () {
+      if (window.scrollY < 160) {
+        links.forEach(function (a) { a.classList.remove('is-active'); });
+      }
+    }, { passive: true });
+  })();
+
+  /* --- 4. Scroll reveal --- */
+  (function reveal() {
+    var items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+
+    var fired = false;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        fired = true;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+    window.setTimeout(function () {
+      if (!fired) items.forEach(function (el) { el.classList.add('is-in'); });
+    }, 1100);
+
+    var groups = new Map();
+    items.forEach(function (el) {
+      var parent = el.parentElement;
+      var i = groups.get(parent) || 0;
+      groups.set(parent, i + 1);
+      el.style.setProperty('--d', Math.min(i, 4) * 60 + 'ms');
+      io.observe(el);
+    });
+  })();
+
+  /* --- 5. Work category filter --- */
+  (function filters() {
+    var group = document.querySelector('[data-filter-group="work"]');
+    if (!group) return;
+    var tabs = group.querySelectorAll('[data-filter]');
+    var items = document.querySelectorAll('[data-filter-target="work"] [data-tags]');
+
+    tabs.forEach(function (tab) {
+      var f = tab.getAttribute('data-filter');
+      var count = 0;
+      items.forEach(function (item) {
+        var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+        if (f === 'all' || tags.indexOf(f) !== -1) count++;
+      });
+      var cEl = tab.querySelector('.count');
+      if (cEl) cEl.textContent = String(count);
+
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+        items.forEach(function (item) {
+          var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+          var match = f === 'all' || tags.indexOf(f) !== -1;
+          item.hidden = !match;
+          if (match) item.classList.add('is-in');
+        });
+      });
+    });
+  })();
+
+  /* --- 6. Quick-lead modal + Telegram Bot / Webhook delivery with UTM capture --- */
+  (function leadSystem() {
+    var modal = document.getElementById('lead-modal');
+    var ctxBox = document.getElementById('lead-modal-context');
+    var ctxInput = document.getElementById('q-context');
+    var qContact = document.getElementById('q-contact');
+
+    function openModal(contextText) {
+      if (!modal) return;
+      if (ctxInput) ctxInput.value = contextText || '';
+      if (ctxBox) {
+        ctxBox.textContent = contextText ? ('Re: ' + contextText) : '';
+        ctxBox.hidden = !contextText;
+      }
+      modal.hidden = false;
+      window.requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+        if (qContact) qContact.focus();
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (!modal || modal.hidden) return;
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+      window.setTimeout(function () {
+        if (!modal.classList.contains('is-open')) modal.hidden = true;
+      }, 240);
+    }
+
+    document.querySelectorAll('[data-open-lead]').forEach(function (trigger) {
+      trigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(trigger.getAttribute('data-lead-context') || '');
+      });
+    });
+
+    if (modal) {
+      modal.querySelectorAll('[data-close-lead]').forEach(function (btn) {
+        btn.addEventListener('click', closeModal);
+      });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    }
+
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getUtmString() {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+        var parts = [];
+        keys.forEach(function (k) {
+          var v = sp.get(k);
+          if (v) parts.push(k.replace('utm_', '') + '=' + v);
+        });
+        return parts.join(' · ');
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function formatTelegramMessage(payload) {
+      var lines = [
+        '<b>NEW PROJECT LEAD</b>',
+        '',
+        '<b>Contact:</b> ' + escHtml(payload.contact)
+      ];
+      if (payload.name) lines.push('<b>Name / Co:</b> ' + escHtml(payload.name));
+      if (payload.context) lines.push('<b>Project ref:</b> ' + escHtml(payload.context));
+      lines.push('', '<b>Task:</b>', escHtml(payload.message));
+      lines.push('', '<i>Source: ' + escHtml(payload.source) + ' · Lang: ' + escHtml(payload.lang.toUpperCase()) + '</i>');
+      if (payload.utm) lines.push('<i>UTM: ' + escHtml(payload.utm) + '</i>');
+      return lines.join('\n');
+    }
+
+    function resolveChatId(cfg) {
+      if (cfg.tgChatId) return Promise.resolve(String(cfg.tgChatId));
+      try {
+        var cached = window.localStorage.getItem('yl_tg_chat_id');
+        if (cached) return Promise.resolve(cached);
+      } catch (_) {}
+
+      return fetch('https://api.telegram.org/bot' + cfg.tgBotToken + '/getUpdates')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data || !data.ok || !Array.isArray(data.result)) return '';
+          for (var i = data.result.length - 1; i >= 0; i--) {
+            var upd = data.result[i];
+            var msg = upd.message || upd.edited_message || upd.channel_post || (upd.callback_query && upd.callback_query.message);
+            if (msg && msg.chat && msg.chat.id) {
+              var cid = String(msg.chat.id);
+              try { window.localStorage.setItem('yl_tg_chat_id', cid); } catch (_) {}
+              return cid;
+            }
+          }
+          return '';
+        });
+    }
+
+    function deliverLead(payload) {
+      var cfg = window.LEAD_CONFIG || {};
+
+      /* 1. Custom serverless webhook (preferred in production) */
+      if (cfg.apiUrl) {
+        return fetch(cfg.apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) throw new Error('Webhook HTTP ' + r.status);
+          return true;
+        });
+      }
+
+      /* 2. Direct Telegram Bot API */
+      if (cfg.tgBotToken) {
+        return resolveChatId(cfg).then(function (chatId) {
+          if (!chatId) throw new Error('NO_CHAT_ID');
+          return fetch('https://api.telegram.org/bot' + cfg.tgBotToken + '/sendMessage', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text: formatTelegramMessage(payload),
+              parse_mode: 'HTML',
+              disable_web_page_preview: true
+            })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            if (!res || !res.ok) throw new Error('TG_FAIL');
+            return true;
+          });
+        });
+      }
+
+      return Promise.reject(new Error('NO_TRANSPORT'));
+    }
+
+    document.querySelectorAll('[data-lead-form]').forEach(function (form) {
+      var note = form.querySelector('[data-form-note]');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var submitLbl = submitBtn ? submitBtn.querySelector('span') : null;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var dict = I18N[currentLang] || I18N.en;
+        var contact = (form.elements.contact ? form.elements.contact.value : '').trim();
+        var name = (form.elements.name ? form.elements.name.value : '').trim();
+        var message = (form.elements.message ? form.elements.message.value : '').trim();
+        var context = (form.elements.context ? form.elements.context.value : '').trim();
+
+        var valid = true;
+        ['contact', 'message'].forEach(function (k) {
+          var inp = form.elements[k];
+          if (!inp) return;
+          var field = inp.closest('.field');
+          var ok = inp.value.trim().length > 0;
+          if (field) field.classList.toggle('field-error', !ok);
+          if (!ok) valid = false;
+        });
+
+        if (!valid) {
+          if (note) {
+            note.hidden = false;
+            note.className = 'form-note';
+            note.textContent = dict.err_req;
+          }
+          return;
+        }
+
+        var payload = {
+          contact: contact,
+          name: name,
+          message: message,
+          context: context,
+          website: (form.elements.website ? form.elements.website.value : ''),
+          source: form.getAttribute('data-source') || 'Website',
+          lang: currentLang,
+          utm: getUtmString(),
+          referrer: document.referrer || '',
+          url: window.location.href
+        };
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (submitLbl) submitLbl.textContent = dict.btn_sending;
+
+        deliverLead(payload).then(function () {
+          if (note) {
+            note.hidden = false;
+            note.className = 'form-note ok';
+            note.textContent = dict.msg_sent;
+          }
+          form.reset();
+          if (form.id === 'quick-lead-form') {
+            window.setTimeout(closeModal, 1800);
+          }
+        }).catch(function () {
+          if (note) {
+            note.hidden = false;
+            note.className = 'form-note';
+            note.innerHTML = dict.msg_ready;
+          }
+        }).finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitLbl) submitLbl.textContent = dict.btn_send;
+        });
+      });
+    });
+  })();
+
+  /* --- 7. Scroll progress hairline, count-up metrics & 3D Hero tilt --- */
+  (function scrollRail() {
+    var fill = document.getElementById('scroll-fill');
+    if (!fill) return;
+    var ticking = false;
+    function update() {
+      var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var pct = Math.min(100, Math.max(0, (window.scrollY / docH) * 100));
+      fill.style.width = pct.toFixed(2) + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  })();
+
+  (function heroTilt() {
+    var frame = document.getElementById('hero-frame');
+    if (!frame || reduceMotion) return;
+    var rx = 0, ry = 0, tx = 0, ty = 0, active = false, raf = 0;
+
+    function tick() {
+      raf = 0;
+      rx += (tx - rx) * 0.12;
+      ry += (ty - ry) * 0.12;
+      frame.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      if (active || Math.abs(tx - rx) > 0.04 || Math.abs(ty - ry) > 0.04) {
+        raf = window.requestAnimationFrame(tick);
+      }
+    }
+
+    frame.addEventListener('pointermove', function (e) {
+      var r = frame.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width;
+      var ny = (e.clientY - r.top) / r.height;
+      ty = (nx - 0.5) * 9;
+      tx = (0.5 - ny) * 8;
+      frame.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
+      frame.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
+      active = true;
+      if (!raf) raf = window.requestAnimationFrame(tick);
+    });
+
+    frame.addEventListener('pointerleave', function () {
+      tx = 0; ty = 0; active = false;
+      if (!raf) raf = window.requestAnimationFrame(tick);
+    });
+  })();
+
+  (function countUps() {
+    var nodes = document.querySelectorAll('[data-count]');
+    if (!nodes.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+    function animate(el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      if (isNaN(target)) return;
+      var dur = 950, start = null;
+      function frame(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (p < 1) window.requestAnimationFrame(frame);
+        else el.textContent = String(Math.round(target));
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        animate(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.45 });
+
+    nodes.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* --- 8. True 3D perspective architectural wireframe & floating monoliths --- */
+  (function bg3D() {
+    var canvas = document.getElementById('atmo-canvas');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var W = 0, H = 0, dpr = 1;
+    var raf = 0, last = 0, hidden = false, time = 0;
+    var mx = 0, my = 0, cmx = 0, cmy = 0;
+    var scrollY = 0, cScroll = 0;
+
+    /* 3D wireframe architectural prisms in peripheral background space */
+    var CUBE_V = [
+      [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+      [-1,-1, 1],[1,-1, 1],[1,1, 1],[-1,1, 1]
+    ];
+    var CUBE_E = [
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+    var prisms = [
+      { x: 4.8,  y: -1.6, z: 12.5, sx: 1.45, sy: 2.3,  sz: 1.45, rx: 0.3, ry: 0.6, vx: 0.08, vy: 0.14 },
+      { x: -5.4, y: -1.2, z: 16.0, sx: 1.8,  sy: 1.2,  sz: 1.8,  rx: 0.8, ry: 0.2, vx: 0.06, vy: -0.11 },
+      { x: 2.2,  y: -2.4, z: 21.5, sx: 1.1,  sy: 1.75, sz: 1.1,  rx: 0.4, ry: 1.1, vx: -0.07, vy: 0.09 }
+    ];
+
+    function resize() {
+      var w = Math.max(1, window.innerWidth);
+      var h = Math.max(1, window.innerHeight);
+      if (w === W && h === H) return;
+      W = w; H = h;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function project(x, y, z, fov, cx, cy, yaw, pitch) {
+      /* Camera yaw + pitch rotation */
+      var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+      var x1 = x * cosY - z * sinY;
+      var z1 = x * sinY + z * cosY;
+
+      var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+      var y2 = y * cosP - z1 * sinP;
+      var z2 = y * sinP + z1 * cosP;
+
+      if (z2 < 0.8) return null;
+      var s = fov / z2;
+      return { x: cx + x1 * s, y: cy + y2 * s, s: s, z: z2 };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      var fov = Math.min(W, H) * 0.92;
+      var cx = W * 0.52;
+      var cy = H * 0.42;
+      var yaw = cmx * 0.10;
+      var pitch = 0.20 + cmy * 0.06;
+
+      /* 1. 3D Perspective Architectural Wireframe Terrain */
+      var COLS = 22;
+      var ROWS = 17;
+      var cellX = 1.15;
+      var cellZ = 1.18;
+      var zTravel = (time * 0.55 + cScroll * 0.0042) % cellZ;
+      var zBaseOffset = Math.floor((time * 0.55 + cScroll * 0.0042) / cellZ);
+
+      var grid = new Array(ROWS);
+      for (var r = 0; r < ROWS; r++) {
+        grid[r] = new Array(COLS);
+        var wz = 3.2 + r * cellZ - zTravel;
+        var worldRow = r + zBaseOffset;
+        for (var c = 0; c < COLS; c++) {
+          var wx = (c - (COLS - 1) * 0.5) * cellX;
+          var wave =
+            Math.sin(wx * 0.46 + time * 0.65) * 0.44 +
+            Math.cos(worldRow * 0.38 - time * 0.42) * 0.36 +
+            Math.sin((wx + worldRow * 0.7) * 0.28) * 0.22;
+          var wy = 2.65 - wave;
+          var pt = project(wx, wy, wz, fov, cx, cy, yaw, pitch);
+          if (pt) pt.wave = wave;
+          grid[r][c] = pt;
+        }
+      }
+
+      /* Draw horizontal & longitudinal perspective wireframe lines */
+      ctx.lineWidth = 0.85;
+      for (var r2 = 0; r2 < ROWS; r2++) {
+        var depthT = 1 - r2 / (ROWS - 1);
+        var fade = Math.pow(depthT, 1.25) * (r2 === 0 ? 0.55 : 1);
+        for (var c2 = 0; c2 < COLS; c2++) {
+          var p0 = grid[r2][c2];
+          if (!p0) continue;
+
+          var crest = Math.max(0, (p0.wave - 0.15) / 0.85);
+          if (c2 + 1 < COLS && grid[r2][c2 + 1]) {
+            var pr = grid[r2][c2 + 1];
+            var edgeFade = 1 - Math.abs((c2 / (COLS - 1)) - 0.5) * 1.45;
+            var alpha = Math.max(0, fade * Math.max(0.12, edgeFade));
+            if (crest > 0.36) {
+              ctx.strokeStyle = 'rgba(224,16,48,' + (alpha * (0.14 + crest * 0.26)).toFixed(3) + ')';
+            } else {
+              ctx.strokeStyle = 'rgba(175,186,204,' + (alpha * 0.13).toFixed(3) + ')';
+            }
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(pr.x, pr.y);
+            ctx.stroke();
+          }
+
+          if (r2 + 1 < ROWS && grid[r2 + 1][c2]) {
+            var pb = grid[r2 + 1][c2];
+            var eFade2 = 1 - Math.abs((c2 / (COLS - 1)) - 0.5) * 1.45;
+            var alpha2 = Math.max(0, fade * Math.max(0.10, eFade2));
+            ctx.strokeStyle = crest > 0.45
+              ? 'rgba(224,16,48,' + (alpha2 * 0.22).toFixed(3) + ')'
+              : 'rgba(160,172,190,' + (alpha2 * 0.10).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(pb.x, pb.y);
+            ctx.stroke();
+          }
+
+          /* Crisp 3D vertex nodes on prominent crests */
+          if (crest > 0.48 && depthT > 0.25) {
+            ctx.fillStyle = 'rgba(255,42,72,' + (fade * crest * 0.58).toFixed(3) + ')';
+            ctx.fillRect(p0.x - 1.2, p0.y - 1.2, 2.4, 2.4);
+          }
+        }
+      }
+
+      /* 2. Peripheral 3D Rotating Architectural Prisms */
+      for (var k = 0; k < prisms.length; k++) {
+        var prm = prisms[k];
+        var arx = prm.rx + time * prm.vx + cScroll * 0.00045;
+        var ary = prm.ry + time * prm.vy;
+        var cRx = Math.cos(arx), sRx = Math.sin(arx);
+        var cRy = Math.cos(ary), sRy = Math.sin(ary);
+        var pyShift = prm.y - cScroll * 0.0007 * (k === 0 ? 1 : 0.6);
+
+        var verts = [];
+        for (var v = 0; v < CUBE_V.length; v++) {
+          var vx = CUBE_V[v][0] * prm.sx;
+          var vy = CUBE_V[v][1] * prm.sy;
+          var vz = CUBE_V[v][2] * prm.sz;
+          /* Local Y then X rotation */
+          var tx = vx * cRy - vz * sRy;
+          var tz = vx * sRy + vz * cRy;
+          var ty = vy * cRx - tz * sRx;
+          var tz2 = vy * sRx + tz * cRx;
+          verts.push(project(prm.x + tx, pyShift + ty, prm.z + tz2, fov, cx, cy, yaw, pitch));
+        }
+
+        for (var e = 0; e < CUBE_E.length; e++) {
+          var a = verts[CUBE_E[e][0]];
+          var b = verts[CUBE_E[e][1]];
+          if (!a || !b) continue;
+          var isAccent = (e === 0 || e === 4);
+          ctx.lineWidth = isAccent ? 1.3 : 0.8;
+          ctx.strokeStyle = isAccent ? 'rgba(224,16,48,0.34)' : 'rgba(210,220,235,0.11)';
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    function step(ts) {
+      raf = 0;
+      if (!last) last = ts;
+      var dt = Math.min(0.05, Math.max(0.001, (ts - last) * 0.001));
+      last = ts;
+      time += dt;
+      var damp = 1 - Math.exp(-dt * 5.0);
+      cmx += (mx - cmx) * damp;
+      cmy += (my - cmy) * damp;
+      cScroll += (scrollY - cScroll) * damp;
+      draw();
+      if (!hidden && !reduceMotion) raf = window.requestAnimationFrame(step);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', function (e) {
+      mx = (e.clientX / Math.max(1, W)) * 2 - 1;
+      my = (e.clientY / Math.max(1, H)) * 2 - 1;
+    }, { passive: true });
+    window.addEventListener('scroll', function () {
+      scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      hidden = document.hidden;
+      if (!hidden && !reduceMotion && !raf) {
+        last = 0;
+        raf = window.requestAnimationFrame(step);
+      }
+    });
+
+    if (!reduceMotion) raf = window.requestAnimationFrame(step);
+  })();
+})();
+</script>
+</body>
+</html>
