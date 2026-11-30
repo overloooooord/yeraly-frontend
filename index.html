@@ -110,7 +110,8 @@
     .site-root li { list-style: none; }
     .site-root a { text-decoration: none; }
     .site-root a:not(.btn):not(.arrow):not(.link-u) { color: inherit; }
-    .site-root button { font: inherit; color: inherit; }
+    .site-root button { font: inherit; }
+    .site-root button:not(.btn):not(.arrow):not(.lang-btn):not(.tab) { color: inherit; }
     .site-root strong { font-weight: 620; color: var(--text); }
     .site-root svg { display: block; max-width: 100%; height: auto; }
 
@@ -367,11 +368,28 @@
     .btn-red {
       --btn-bg: var(--red);
       --btn-fg: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-red::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 65%;
+      background: linear-gradient(105deg, transparent 15%, rgba(255, 255, 255, 0.26) 50%, transparent 85%);
+      transform: translateX(-160%) skewX(-20deg);
+      transition: transform 0.65s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .btn-red:hover::after {
+      transform: translateX(260%) skewX(-20deg);
     }
 
     .btn-red:hover {
       --btn-bg: var(--red-700);
-      box-shadow: 0 6px 20px -8px rgba(224, 16, 48, 0.35);
+      box-shadow: 0 8px 26px -8px rgba(224, 16, 48, 0.48);
     }
 
     .btn-ghost {
@@ -600,7 +618,6 @@
     }
 
     .hero-visual-wrap {
-      perspective: 1100px;
       min-width: 0;
       position: relative;
       display: flex;
@@ -608,7 +625,7 @@
       align-items: flex-end;
     }
 
-    /* Frameless portrait stage: seamless dissolve + living optical shimmer ('перелив') */
+    /* Frameless portrait stage: natural face, smooth seamless fade into dark ground */
     .hero-portrait-stage {
       position: relative;
       width: 100%;
@@ -618,55 +635,25 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      transform-style: preserve-3d;
-      will-change: transform;
     }
 
-    /* Living ambient crimson + steel backlight behind silhouette */
+    /* Soft atmospheric studio backlight STRICTLY behind silhouette (never crosses face) */
     .portrait-aura {
       position: absolute;
-      inset: -14% -18% -6% -18%;
+      inset: -16% -22% -4% -22%;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(56% 52% at var(--ax, 52%) var(--ay, 40%), rgba(224, 16, 48, 0.28) 0%, rgba(224, 16, 48, 0.08) 44%, transparent 74%),
-        radial-gradient(48% 44% at calc(100% - var(--ax, 52%)) 62%, rgba(196, 212, 238, 0.09) 0%, transparent 70%);
-      filter: blur(22px);
+        radial-gradient(50% 48% at 52% 42%, rgba(224, 16, 48, 0.24) 0%, rgba(224, 16, 48, 0.08) 42%, transparent 72%),
+        radial-gradient(46% 42% at 38% 60%, rgba(180, 198, 226, 0.07) 0%, transparent 68%);
+      filter: blur(40px);
       will-change: transform, opacity;
-      animation: auraBreathe 7.5s ease-in-out infinite alternate;
+      animation: auraBreathe 8s ease-in-out infinite alternate;
     }
 
     @keyframes auraBreathe {
-      0%   { opacity: 0.78; transform: scale(0.98) translate3d(0, 0, 0); }
-      100% { opacity: 1;    transform: scale(1.04) translate3d(0, -6px, 0); }
-    }
-
-    /* Subtle open architectural cross-lines behind silhouette (zero box border) */
-    .portrait-axis {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .portrait-axis::before {
-      content: '';
-      position: absolute;
-      left: -8%;
-      right: -8%;
-      top: 46%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(224, 16, 48, 0.34) 36%, rgba(255, 255, 255, 0.14) 68%, transparent 100%);
-    }
-
-    .portrait-axis::after {
-      content: '';
-      position: absolute;
-      top: 4%;
-      bottom: 14%;
-      left: 14%;
-      width: 1px;
-      background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.11) 45%, transparent 100%);
+      0%   { opacity: 0.72; transform: scale(0.96); }
+      100% { opacity: 1;    transform: scale(1.06); }
     }
 
     .portrait-figure {
@@ -675,9 +662,7 @@
       width: 100%;
       height: 100%;
       will-change: transform;
-      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.75));
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.55) 84%, transparent 99%);
-      mask-image: linear-gradient(180deg, #000 0%, #000 68%, rgba(0, 0, 0, 0.55) 84%, transparent 99%);
+      filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.8));
     }
 
     .portrait-figure img {
@@ -688,55 +673,6 @@
       object-position: center bottom;
       user-select: none;
       -webkit-user-drag: none;
-    }
-
-    /* Silhouette-masked iridescent crimson/silver studio sheen ('перелив') */
-    .portrait-sheen {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      mix-blend-mode: soft-light;
-      opacity: 0.9;
-      background:
-        radial-gradient(280px circle at var(--mx, 58%) var(--my, 36%), rgba(255, 52, 86, 0.52), rgba(255, 255, 255, 0.12) 42%, transparent 72%),
-        linear-gradient(118deg,
-          transparent 18%,
-          rgba(224, 16, 48, 0.28) 38%,
-          rgba(255, 240, 244, 0.26) 49%,
-          rgba(165, 195, 240, 0.16) 58%,
-          transparent 76%);
-      background-size: 100% 100%, 240% 240%;
-      animation: portraitShimmer 6.8s ease-in-out infinite alternate;
-      -webkit-mask-size: contain;
-      mask-size: contain;
-      -webkit-mask-position: center bottom;
-      mask-position: center bottom;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-    }
-
-    /* Subtle crimson rim light accent along silhouette */
-    .portrait-rim {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      mix-blend-mode: screen;
-      opacity: 0.36;
-      background: linear-gradient(290deg, rgba(255, 42, 72, 0.42) 0%, rgba(224, 16, 48, 0.12) 22%, transparent 48%);
-      -webkit-mask-size: contain;
-      mask-size: contain;
-      -webkit-mask-position: center bottom;
-      mask-position: center bottom;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-    }
-
-    @keyframes portraitShimmer {
-      0%   { background-position: 0% 0%, 10% 20%; }
-      50%  { background-position: 0% 0%, 88% 72%; }
-      100% { background-position: 0% 0%, 24% 85%; }
     }
 
     .hero-meta-line {
@@ -768,10 +704,27 @@
     }
 
     .stat {
-      padding: 6px 28px;
+      position: relative;
+      padding: 12px 28px;
       border-left: 1px solid var(--line-inv);
       min-width: 0;
+      transition: background var(--t);
     }
+
+    .stat::after {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--red);
+      transition: width 0.35s var(--ease-out);
+    }
+
+    .stat:first-child::after { left: 0; }
+    .stat:hover::after { width: 42px; }
+    .stat:hover .stat-n { color: #fff; text-shadow: 0 0 24px rgba(224, 16, 48, 0.25); }
 
     .stat:first-child {
       border-left: 0;
@@ -855,12 +808,30 @@
     }
 
     .feed-item {
+      position: relative;
       display: grid;
       grid-template-columns: 272px minmax(0, 1fr);
       gap: clamp(22px, 3vw, 42px);
-      padding: 32px 0;
+      padding: 32px 18px;
+      margin-inline: -18px;
       border-bottom: 1px solid var(--line);
-      transition: background var(--t);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: background var(--t), border-color var(--t);
+    }
+
+    .feed-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(520px circle at var(--sx, 25%) var(--sy, 50%), rgba(224, 16, 48, 0.085), transparent 65%);
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .feed-item:hover::before {
+      opacity: 1;
     }
 
     .feed-item[hidden] {
@@ -868,7 +839,7 @@
     }
 
     .feed-item:hover {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.025), transparent 72%);
+      background: rgba(255, 255, 255, 0.018);
     }
 
     .feed-thumb {
@@ -880,11 +851,167 @@
       background: #06070a;
       display: block;
       align-self: start;
-      transition: border-color var(--t-fast);
+      transition: border-color var(--t), transform var(--t), box-shadow var(--t);
     }
 
     .feed-item:hover .feed-thumb {
-      border-color: var(--line-strong);
+      border-color: rgba(224, 16, 48, 0.44);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -22px rgba(224, 16, 48, 0.35);
+    }
+
+    /* Expandable engineering notes inside work rows */
+    .arch-details {
+      margin-top: 14px;
+    }
+
+    .arch-details summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-3);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      transition: color var(--t-fast);
+    }
+
+    .arch-details summary::-webkit-details-marker { display: none; }
+    .arch-details summary:hover { color: var(--text); }
+
+    .arch-details summary .plus {
+      color: var(--red-400);
+      font-weight: 700;
+      display: inline-block;
+      transition: transform var(--t-fast);
+    }
+
+    .arch-details[open] summary .plus {
+      transform: rotate(45deg);
+    }
+
+    .arch-panel {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--red);
+      background: rgba(15, 17, 22, 0.72);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-2);
+    }
+
+    .arch-panel strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+
+    /* 2x2 Interactive Spotlight Engagement Cards ('What I build') */
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .cap-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: rgba(12, 14, 20, 0.78);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform var(--t), border-color var(--t), box-shadow var(--t);
+    }
+
+    .cap-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(224, 16, 48, 0.13), transparent 64%);
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .cap-card::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--red) 0%, transparent 72%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.42s var(--ease-out);
+    }
+
+    .cap-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(224, 16, 48, 0.36);
+      box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.92);
+    }
+
+    .cap-card:hover::before { opacity: 1; }
+    .cap-card:hover::after { transform: scaleX(1); }
+
+    .cap-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cap-num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 640;
+      color: var(--red-400);
+      letter-spacing: 0.08em;
+    }
+
+    .cap-card h3 {
+      margin-top: 16px;
+      font-size: 1.2rem;
+      letter-spacing: -0.018em;
+    }
+
+    .cap-card .body-2 {
+      margin-top: 10px;
+    }
+
+    .cap-card-foot {
+      margin-top: auto;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cap-card .sub-stack {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      color: var(--text-3);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .cap-action {
+      align-self: flex-start;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
     }
 
     .cover-art {
@@ -1478,8 +1605,15 @@
       .split,
       .grid-2-form,
       .hero-meta-line,
-      .hero-grid {
+      .hero-grid,
+      .cap-grid,
+      .arch-panel {
         grid-template-columns: 1fr;
+      }
+
+      .feed-item {
+        padding: 26px 0;
+        margin-inline: 0;
       }
 
       .hero-portrait-stage {
@@ -1568,15 +1702,12 @@
               </div>
             </div>
 
-            <!-- Right frameless editorial portrait with seamless dissolve & optical light shimmer -->
+            <!-- Right frameless editorial portrait: natural, zero sharp cut, soft ambient backlight -->
             <div class="hero-visual-wrap">
               <div class="hero-portrait-stage" id="hero-frame">
                 <div class="portrait-aura" id="portrait-aura" aria-hidden="true"></div>
-                <div class="portrait-axis" aria-hidden="true"></div>
                 <div class="portrait-figure" id="portrait-figure">
                   <img id="hero-3d-img" src="assets/yeraly-portrait.webp" alt="Yeraly Abutalifuly" width="768" height="986" />
-                  <div class="portrait-sheen" id="portrait-sheen" aria-hidden="true"></div>
-                  <div class="portrait-rim" id="portrait-rim" aria-hidden="true"></div>
                 </div>
               </div>
             </div>
@@ -1636,7 +1767,7 @@
 
           <div class="feed mt-l" data-filter-target="work">
             <!-- Project 1: R&D Right Now — Edge SWA -> Azure Python Functions -> 200 OK (+ SMTP failover) -->
-            <article class="feed-item" data-tags="commercial" data-reveal>
+            <article class="feed-item" data-tags="commercial" data-spotlight data-reveal>
               <a class="feed-thumb" href="https://www.rdrightnow.com" target="_blank" rel="noopener" aria-label="R&D Right Now architecture diagram">
                 <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
                   <g class="grid-line">
@@ -1680,6 +1811,14 @@
                 <p class="body-2" data-i18n="p1_desc">
                   Multi-page engineering site and serverless Python lead-intake API built for a US technology consultancy on Azure Static Web Apps and Azure Functions. Automated GitHub Actions CI/CD, strict routing, SEO, and automatic mail failover so inbound inquiries never drop even if the API goes down.
                 </p>
+                <details class="arch-details">
+                  <summary><span class="plus">+</span> <span data-i18n="arch_toggle">Architecture &amp; reliability notes</span></summary>
+                  <div class="arch-panel">
+                    <div><strong data-i18n="ap_prob">Challenge</strong><span data-i18n="p1_a1">Enterprise-grade static performance with zero dropped B2B leads and clean Azure deployment.</span></div>
+                    <div><strong data-i18n="ap_arch">Architecture</strong><span data-i18n="p1_a2">Azure SWA + serverless Python intake function, GitHub Actions pipeline, and automatic client-side mail fallback.</span></div>
+                    <div><strong data-i18n="ap_out">Outcome</strong><span data-i18n="p1_a3">Live in production for a US client with sub-second loads and zero infrastructure maintenance overhead.</span></div>
+                  </div>
+                </details>
                 <div class="feed-foot">
                   <span class="feed-stack">Azure Static Web Apps · Python Functions · GitHub Actions</span>
                   <a class="arrow" href="https://www.rdrightnow.com" target="_blank" rel="noopener">
@@ -1691,7 +1830,7 @@
             </article>
 
             <!-- Project 2: Flavor Tree — QR/NFC Tap -> Strict JSON Contract -> Deterministic Drink Match Ranking -->
-            <article class="feed-item" data-tags="ai platforms" data-reveal>
+            <article class="feed-item" data-tags="ai platforms" data-spotlight data-reveal>
               <a class="feed-thumb" href="https://flavor-tree-frontend.vercel.app" target="_blank" rel="noopener" aria-label="Flavor Tree NFC and JSON pairing engine diagram">
                 <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
                   <g class="grid-line">
@@ -1754,6 +1893,14 @@
                 <p class="body-2" data-i18n="p2_desc">
                   B2B SaaS layer for hospitality venues with tenant data isolation, QR/NFC guest menus, and a custom matching engine built in both Python and TypeScript with automated parity verification against reference datasets. The LLM layer operates under a strict JSON contract — it parses intent while deterministic rules own every decision. 150+ backend tests.
                 </p>
+                <details class="arch-details">
+                  <summary><span class="plus">+</span> <span data-i18n="arch_toggle">Architecture &amp; reliability notes</span></summary>
+                  <div class="arch-panel">
+                    <div><strong data-i18n="ap_prob">Challenge</strong><span data-i18n="p2_a1">Raw LLM recommendations hallucinate SKUs and cannot run reliably offline or across venue menus.</span></div>
+                    <div><strong data-i18n="ap_arch">Architecture</strong><span data-i18n="p2_a2">LLM extracts structured JSON intent only; dual Python/TS deterministic engine scores pairings with parity tests.</span></div>
+                    <div><strong data-i18n="ap_out">Outcome</strong><span data-i18n="p2_a3">Top-5 OneIdea 2026 × Efes, 412 drinks, 50+ dishes, 150+ green backend tests, deployed live.</span></div>
+                  </div>
+                </details>
                 <div class="feed-foot">
                   <span class="feed-stack">Django REST · Angular 18 · TypeScript · Web NFC · Strict LLM JSON</span>
                   <a class="arrow" href="https://flavor-tree-frontend.vercel.app" target="_blank" rel="noopener">
@@ -1765,7 +1912,7 @@
             </article>
 
             <!-- Project 3: SMM Radar — Telegram Channels Radar Sweep -> Monday PDF & XLSX Report Generation -->
-            <article class="feed-item" data-tags="platforms" data-reveal>
+            <article class="feed-item" data-tags="platforms" data-spotlight data-reveal>
               <a class="feed-thumb" href="#contact" aria-label="SMM Radar weekly channel analytics and PDF/XLSX export diagram">
                 <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
                   <g class="grid-line">
@@ -1823,6 +1970,14 @@
                 <p class="body-2" data-i18n="p3_desc">
                   Subscription SaaS that compiles branded weekly PDF and XLSX competitor intelligence reports for agencies across up to 10 public channels per client workspace — zero userbots. Includes tenant isolation, plan limits, rate limiting, and a custom idempotent job scheduler that survives restarts without losing or duplicating deliveries.
                 </p>
+                <details class="arch-details">
+                  <summary><span class="plus">+</span> <span data-i18n="arch_toggle">Architecture &amp; reliability notes</span></summary>
+                  <div class="arch-panel">
+                    <div><strong data-i18n="ap_prob">Challenge</strong><span data-i18n="p3_a1">Agencies waste hours manually auditing channels, while userbot scrapers constantly get banned.</span></div>
+                    <div><strong data-i18n="ap_arch">Architecture</strong><span data-i18n="p3_a2">Public web ingestion + persistent run-log scheduler with idempotency keys + Playwright PDF &amp; XlsxWriter export.</span></div>
+                    <div><strong data-i18n="ap_out">Outcome</strong><span data-i18n="p3_a3">18,000-line multi-tenant SaaS backed by 703 green automated tests and zero account-ban risk.</span></div>
+                  </div>
+                </details>
                 <div class="feed-foot">
                   <span class="feed-stack">Django · Playwright · XlsxWriter · SQLite WAL · Docker · Caddy</span>
                   <a class="arrow" href="#contact" data-open-lead data-lead-context="SMM Radar — code & architecture walkthrough">
@@ -1834,7 +1989,7 @@
             </article>
 
             <!-- Project 4: Support Automation Platform — Live Ticket Stream -> Async WS/OAuth -> SQLite WAL Log -->
-            <article class="feed-item" data-tags="commercial platforms" data-reveal>
+            <article class="feed-item" data-tags="commercial platforms" data-spotlight data-reveal>
               <a class="feed-thumb" href="#contact" aria-label="Real-time WebSocket ticket queue and OAuth worker diagram">
                 <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
                   <g class="grid-line">
@@ -1896,6 +2051,14 @@
                 <p class="body-2" data-i18n="p4_desc">
                   Commercial operations platform delivered solo (~5,400 lines FastAPI backend + ~2,800 lines 7-section TypeScript SPA). Real-time WebSocket event dashboard, async worker pipeline with proactive token refresh, three-service OAuth chains, IMAP OTP ingestion, and concurrent SQLite WAL storage with a dedicated failure audit log.
                 </p>
+                <details class="arch-details">
+                  <summary><span class="plus">+</span> <span data-i18n="arch_toggle">Architecture &amp; reliability notes</span></summary>
+                  <div class="arch-panel">
+                    <div><strong data-i18n="ap_prob">Challenge</strong><span data-i18n="p4_a1">High-volume tickets across three auth-gated APIs required constant manual token renewal and retries.</span></div>
+                    <div><strong data-i18n="ap_arch">Architecture</strong><span data-i18n="p4_a2">FastAPI async worker pool, proactive OAuth token manager, WebSocket push UI, and SQLite WAL incident log.</span></div>
+                    <div><strong data-i18n="ap_out">Outcome</strong><span data-i18n="p4_a3">~8,200 lines shipped solo end to end — live 7-section SPA delivered cleanly to client.</span></div>
+                  </div>
+                </details>
                 <div class="feed-foot">
                   <span class="feed-stack">FastAPI · WebSocket · asyncio · SQLite WAL · Vite · TypeScript</span>
                   <a class="arrow" href="#contact" data-open-lead data-lead-context="Real-time support & ticket automation platform">
@@ -1907,7 +2070,7 @@
             </article>
 
             <!-- Project 5: InVision U — Explainable SHAP Feature Contribution Bars -> Human Panel Final Decision -->
-            <article class="feed-item" data-tags="ai" data-reveal>
+            <article class="feed-item" data-tags="ai" data-spotlight data-reveal>
               <a class="feed-thumb" href="https://github.com/overloooooord/indrive/tree/3c30480" target="_blank" rel="noopener" aria-label="InVision U explainable SHAP scoring and human review diagram">
                 <svg class="cover-art" viewBox="0 0 480 270" role="img" aria-hidden="true">
                   <g class="grid-line">
@@ -1959,6 +2122,14 @@
                 <p class="body-2" data-i18n="p5_desc">
                   Applicant ranking pipeline built for inDrive's youth grant program. Combines essay NLP, XGBoost scoring, SHAP explanations, and a fairness audit focused on growth trajectory rather than starting advantage — paired with a review queue so human admissions panels always keep the final decision.
                 </p>
+                <details class="arch-details">
+                  <summary><span class="plus">+</span> <span data-i18n="arch_toggle">Architecture &amp; reliability notes</span></summary>
+                  <div class="arch-panel">
+                    <div><strong data-i18n="ap_prob">Challenge</strong><span data-i18n="p5_a1">Manual scholarship review cannot scale, while black-box ML models quietly bias toward privilege.</span></div>
+                    <div><strong data-i18n="ap_arch">Architecture</strong><span data-i18n="p5_a2">Essay NLP + XGBoost trajectory scoring + per-applicant SHAP breakdowns routed to a human borderline queue.</span></div>
+                    <div><strong data-i18n="ap_out">Outcome</strong><span data-i18n="p5_a3">Decentrathon 5.0 Finalist (inDrive AI track) with full open-source Django REST + ML implementation.</span></div>
+                  </div>
+                </details>
                 <div class="feed-foot">
                   <span class="feed-stack">Django REST · PostgreSQL · XGBoost · SHAP · aiogram</span>
                   <a class="arrow" href="https://github.com/overloooooord/indrive/tree/3c30480" target="_blank" rel="noopener">
@@ -1987,36 +2158,71 @@
             </p>
           </div>
 
-          <dl class="deflist mt-l" data-reveal>
-            <div>
-              <dt><span class="idx">01</span><span data-i18n="cap_1_t">Production backends &amp; APIs</span></dt>
-              <dd>
-                <span data-i18n="cap_1_d">Database schemas, multi-tenant isolation, REST &amp; WebSocket APIs, auth flows, rate limiting, and background job queues engineered from day one so mobile apps and third-party partners can plug in cleanly.</span>
+          <div class="cap-grid mt-l">
+            <article class="cap-card" data-spotlight data-reveal>
+              <div class="cap-card-top">
+                <span class="cap-num">01</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><circle cx="7" cy="7" r="1" fill="#ff2a48" stroke="none"/><circle cx="7" cy="17" r="1" fill="#ff2a48" stroke="none"/></svg>
+              </div>
+              <h3 data-i18n="cap_1_t">Production backends &amp; APIs</h3>
+              <p class="body-2" data-i18n="cap_1_d">Database schemas, multi-tenant isolation, REST &amp; WebSocket APIs, auth flows, rate limiting, and background job queues engineered from day one so mobile apps and third-party partners can plug in cleanly.</p>
+              <div class="cap-card-foot">
                 <span class="sub-stack">Python · Django / DRF · FastAPI · PostgreSQL · Redis · JWT / OAuth</span>
-              </dd>
-            </div>
-            <div>
-              <dt><span class="idx">02</span><span data-i18n="cap_2_t">Internal ops &amp; workflow automation</span></dt>
-              <dd>
-                <span data-i18n="cap_2_d">Replacing fragile spreadsheets, manual copy-paste routines, and scripts running on one laptop with reliable dashboards, idempotent schedulers, automated PDF/XLSX reporting, and API/webhook pipelines.</span>
+                <button class="arrow cap-action" type="button" data-open-lead data-lead-context="Production backend & API architecture">
+                  <span data-i18n="cap_cta">Discuss this scope</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="cap-card" data-spotlight data-reveal>
+              <div class="cap-card-top">
+                <span class="cap-num">02</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" aria-hidden="true"><path d="M4 12h5l3-7 4 14 2-7h2"/><circle cx="12" cy="5" r="1.5" fill="#ff2a48" stroke="none"/></svg>
+              </div>
+              <h3 data-i18n="cap_2_t">Internal ops &amp; workflow automation</h3>
+              <p class="body-2" data-i18n="cap_2_d">Replacing fragile spreadsheets, manual copy-paste routines, and scripts running on one laptop with reliable dashboards, idempotent schedulers, automated PDF/XLSX reporting, and API/webhook pipelines.</p>
+              <div class="cap-card-foot">
                 <span class="sub-stack">React · Angular · TypeScript · Playwright · WebSockets · IMAP / Telegram API</span>
-              </dd>
-            </div>
-            <div>
-              <dt><span class="idx">03</span><span data-i18n="cap_3_t">Deterministic applied AI</span></dt>
-              <dd>
-                <span data-i18n="cap_3_d">Wiring LLMs and ML scoring into real business processes behind strict JSON schemas, deterministic validation, audit trails, and human review gates — so models never silently make unverified decisions.</span>
+                <button class="arrow cap-action" type="button" data-open-lead data-lead-context="Internal operations & workflow automation">
+                  <span data-i18n="cap_cta">Discuss this scope</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="cap-card" data-spotlight data-reveal>
+              <div class="cap-card-top">
+                <span class="cap-num">03</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" aria-hidden="true"><path d="M8 5H5v14h3M16 5h3v14h-3"/><circle cx="12" cy="12" r="2.2" fill="#ff2a48" stroke="none"/></svg>
+              </div>
+              <h3 data-i18n="cap_3_t">Deterministic applied AI</h3>
+              <p class="body-2" data-i18n="cap_3_d">Wiring LLMs and ML scoring into real business processes behind strict JSON schemas, deterministic validation, audit trails, and human review gates — so models never silently make unverified decisions.</p>
+              <div class="cap-card-foot">
                 <span class="sub-stack">Claude / OpenAI APIs · Structured JSON contracts · XGBoost · SHAP · Evaluation suites</span>
-              </dd>
-            </div>
-            <div>
-              <dt><span class="idx">04</span><span data-i18n="cap_4_t">Launch, tracking &amp; legacy rescue</span></dt>
-              <dd>
-                <span data-i18n="cap_4_d">Stepping into inherited or half-finished codebases, writing test coverage around critical paths, setting up server-side ad conversion tracking, Docker/CI/CD deployment, and leaving clear documentation.</span>
+                <button class="arrow cap-action" type="button" data-open-lead data-lead-context="Deterministic Applied AI & LLM workflow">
+                  <span data-i18n="cap_cta">Discuss this scope</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+
+            <article class="cap-card" data-spotlight data-reveal>
+              <div class="cap-card-top">
+                <span class="cap-num">04</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#ff2a48"/></svg>
+              </div>
+              <h3 data-i18n="cap_4_t">Launch, tracking &amp; legacy rescue</h3>
+              <p class="body-2" data-i18n="cap_4_d">Stepping into inherited or half-finished codebases, writing test coverage around critical paths, setting up server-side ad conversion tracking, Docker/CI/CD deployment, and leaving clear documentation.</p>
+              <div class="cap-card-foot">
                 <span class="sub-stack">Docker · Linux · Nginx · Azure · Vercel · GitHub Actions · Server-side Events API</span>
-              </dd>
-            </div>
-          </dl>
+                <button class="arrow cap-action" type="button" data-open-lead data-lead-context="Launch, conversion tracking & legacy codebase rescue">
+                  <span data-i18n="cap_cta">Discuss this scope</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -2331,6 +2537,26 @@
       cap_3_d: 'Wiring LLMs and ML scoring into real business processes behind strict JSON schemas, deterministic validation, audit trails, and human review gates — so models never silently make unverified decisions.',
       cap_4_t: 'Launch, tracking & legacy rescue',
       cap_4_d: 'Stepping into inherited or half-finished codebases, writing test coverage around critical paths, setting up server-side ad conversion tracking, Docker/CI/CD deployment, and leaving clear documentation.',
+      cap_cta: 'Discuss this scope',
+      arch_toggle: 'Architecture & reliability notes',
+      ap_prob: 'Challenge',
+      ap_arch: 'Architecture',
+      ap_out: 'Outcome',
+      p1_a1: 'Enterprise-grade static performance with zero dropped B2B leads and clean Azure deployment.',
+      p1_a2: 'Azure SWA + serverless Python intake function, GitHub Actions pipeline, and automatic client-side mail fallback.',
+      p1_a3: 'Live in production for a US client with sub-second loads and zero infrastructure maintenance overhead.',
+      p2_a1: 'Raw LLM recommendations hallucinate SKUs and cannot run reliably offline or across venue menus.',
+      p2_a2: 'LLM extracts structured JSON intent only; dual Python/TS deterministic engine scores pairings with parity tests.',
+      p2_a3: 'Top-5 OneIdea 2026 × Efes, 412 drinks, 50+ dishes, 150+ green backend tests, deployed live.',
+      p3_a1: 'Agencies waste hours manually auditing channels, while userbot scrapers constantly get banned.',
+      p3_a2: 'Public web ingestion + persistent run-log scheduler with idempotency keys + Playwright PDF & XlsxWriter export.',
+      p3_a3: '18,000-line multi-tenant SaaS backed by 703 green automated tests and zero account-ban risk.',
+      p4_a1: 'High-volume tickets across three auth-gated APIs required constant manual token renewal and retries.',
+      p4_a2: 'FastAPI async worker pool, proactive OAuth token manager, WebSocket push UI, and SQLite WAL incident log.',
+      p4_a3: '~8,200 lines shipped solo end to end — live 7-section SPA delivered cleanly to client.',
+      p5_a1: 'Manual scholarship review cannot scale, while black-box ML models quietly bias toward privilege.',
+      p5_a2: 'Essay NLP + XGBoost trajectory scoring + per-applicant SHAP breakdowns routed to a human borderline queue.',
+      p5_a3: 'Decentrathon 5.0 Finalist (inDrive AI track) with full open-source Django REST + ML implementation.',
       proc_tick: 'How I work',
       proc_title: 'No black boxes, no disappearing acts',
       step_1_t: 'Architecture before code',
@@ -2451,6 +2677,26 @@
       cap_3_d: 'Встраивание LLM и ML-скоринга в реальные бизнес-процессы через строгие JSON-контракты, детерминированную валидацию, аудит и ручную проверку — без галлюцинаций в критичных решениях.',
       cap_4_t: 'Запуск, аналитика и разбор legacy',
       cap_4_d: 'Подхватываю существующий или недоделанный код, закрываю критичную логику тестами, настраиваю серверный трекинг конверсий, Docker/CI/CD деплой и передаю нормальную документацию.',
+      cap_cta: 'Обсудить направление',
+      arch_toggle: 'Архитектура и детали реализации',
+      ap_prob: 'Задача',
+      ap_arch: 'Архитектура',
+      ap_out: 'Результат',
+      p1_a1: 'Быстрая статика уровня enterprise без единой потерянной B2B-заявки и чистый деплой в Azure.',
+      p1_a2: 'Azure SWA + serverless Python-обработчик, CI/CD в GitHub Actions и автоматический почтовый фоллбэк.',
+      p1_a3: 'Боевой прод для клиента из США, загрузка < 1с и нулевые затраты на поддержку серверов.',
+      p2_a1: 'Сырые LLM-рекомендации выдумывают позиции меню и нестабильно работают в офлайн-заведениях.',
+      p2_a2: 'LLM только парсит запрос в строгий JSON; детерминированный движок на Python и TS сверяется автотестами.',
+      p2_a3: 'Top-5 OneIdea 2026 × Efes, 412 напитков, 50+ блюд, 150+ зелёных тестов, живой деплой.',
+      p3_a1: 'Агентства часами сводят отчёты руками, а парсеры на юзерботах регулярно ловят баны.',
+      p3_a2: 'Сбор только с публичных страниц + идемпотентный планировщик с журналом + экспорт в PDF и XLSX.',
+      p3_a3: 'Мультитенантный SaaS на 18 тыс. строк с 703 зелёными автотестами и нулевым риском блокировок.',
+      p4_a1: 'Поток обращений через три внешних API требовал постоянного ручного обновления токенов и разбора сбоев.',
+      p4_a2: 'Асинхронный пул FastAPI, упреждающий менеджер OAuth-токенов, WebSocket-панель и SQLite WAL с логом ошибок.',
+      p4_a3: '~8 200 строк сданы в одиночку под ключ — рабочая SPA-система из 7 разделов у клиента.',
+      p5_a1: 'Ручной отбор сотен заявок не масштабируется, а чёрный ящик ML незаметно смещается к стартовым привилегиям.',
+      p5_a2: 'NLP-анализ эссе + скоринг траектории на XGBoost + SHAP-объяснения и очередь ручной проверки для комиссии.',
+      p5_a3: 'Финал Decentrathon 5.0 (трек inDrive AI), открытый исходный код Django REST + ML-пайплайна.',
       proc_tick: 'Как работаю',
       proc_title: 'Без чёрного ящика и пропаданий',
       step_1_t: 'Архитектура до первой строки кода',
@@ -2932,61 +3178,50 @@
     update();
   })();
 
-  (function heroPortraitFx() {
-    var stage = document.getElementById('hero-frame');
+  /* Subtle scroll-only portrait parallax (natural, zero uncanny cursor face-tracking) */
+  (function heroPortraitScroll() {
     var figure = document.getElementById('portrait-figure');
-    var aura = document.getElementById('portrait-aura');
-    var img = document.getElementById('hero-3d-img');
-    var sheen = document.getElementById('portrait-sheen');
-    var rim = document.getElementById('portrait-rim');
-    if (!stage || !img) return;
-
-    /* Mask optical shimmer & rim strictly to the portrait alpha silhouette */
-    var maskUrl = 'url("' + img.getAttribute('src') + '")';
-    [sheen, rim].forEach(function (layer) {
-      if (!layer) return;
-      layer.style.webkitMaskImage = maskUrl;
-      layer.style.maskImage = maskUrl;
-    });
-
-    if (reduceMotion) return;
-
-    var rx = 0, ry = 0, px = 0, py = 0;
-    var trx = 0, try_ = 0, tpx = 0, tpy = 0;
-    var raf = 0;
-
-    function tick() {
-      raf = 0;
-      rx += (trx - rx) * 0.09;
-      ry += (try_ - ry) * 0.09;
-      px += (tpx - px) * 0.09;
-      py += (tpy - py) * 0.09;
-      if (figure) {
-        figure.style.transform = 'translate3d(' + px.toFixed(2) + 'px,' + py.toFixed(2) + 'px,0) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      }
-      if (aura) {
-        aura.style.transform = 'translate3d(' + (-px * 1.4).toFixed(2) + 'px,' + (-py * 1.4).toFixed(2) + 'px,0)';
-      }
-      if (Math.abs(trx - rx) > 0.03 || Math.abs(try_ - ry) > 0.03 || Math.abs(tpx - px) > 0.05 || Math.abs(tpy - py) > 0.05) {
-        raf = window.requestAnimationFrame(tick);
-      }
+    if (!figure || reduceMotion) return;
+    var ticking = false;
+    function update() {
+      var y = Math.min(28, Math.max(0, window.scrollY * 0.045));
+      figure.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      ticking = false;
     }
-
-    window.addEventListener('pointermove', function (e) {
-      var w = Math.max(1, window.innerWidth);
-      var h = Math.max(1, window.innerHeight);
-      var nx = e.clientX / w;
-      var ny = e.clientY / h;
-      tpx = (nx - 0.5) * 14;
-      tpy = (ny - 0.5) * 10;
-      try_ = (nx - 0.5) * 7;
-      trx = (0.5 - ny) * 5;
-      stage.style.setProperty('--mx', (nx * 100).toFixed(1) + '%');
-      stage.style.setProperty('--my', (ny * 100).toFixed(1) + '%');
-      stage.style.setProperty('--ax', (36 + nx * 32).toFixed(1) + '%');
-      stage.style.setProperty('--ay', (28 + ny * 26).toFixed(1) + '%');
-      if (!raf) raf = window.requestAnimationFrame(tick);
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
     }, { passive: true });
+  })();
+
+  /* Linear-style cursor spotlight on project rows & capability cards */
+  (function cardSpotlights() {
+    if (reduceMotion) return;
+    document.querySelectorAll('[data-spotlight]').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--sx', (e.clientX - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--sy', (e.clientY - r.top).toFixed(1) + 'px');
+      }, { passive: true });
+    });
+  })();
+
+  /* Subtle tactile magnetic pull on primary crimson CTA buttons */
+  (function magneticBtns() {
+    if (reduceMotion) return;
+    document.querySelectorAll('.btn-red').forEach(function (btn) {
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        var dy = ((e.clientY - r.top) / r.height - 0.5) * 4;
+        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + (dy - 1.5).toFixed(1) + 'px,0)';
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.transform = '';
+      });
+    });
   })();
 
   (function countUps() {
@@ -3019,7 +3254,7 @@
     nodes.forEach(function (el) { io.observe(el); });
   })();
 
-  /* --- 8. True 3D perspective architectural wireframe & floating monoliths --- */
+  /* --- 8. Reactive 3D perspective architectural terrain, depth particles & prisms --- */
   (function bg3D() {
     var canvas = document.getElementById('atmo-canvas');
     if (!canvas || !canvas.getContext) return;
@@ -3029,6 +3264,7 @@
     var W = 0, H = 0, dpr = 1;
     var raf = 0, last = 0, hidden = false, time = 0;
     var mx = 0, my = 0, cmx = 0, cmy = 0;
+    var pxMouse = -9999, pyMouse = -9999, hasMouse = false;
     var scrollY = 0, cScroll = 0;
 
     /* 3D wireframe architectural prisms in peripheral background space */
@@ -3042,10 +3278,22 @@
       [0,4],[1,5],[2,6],[3,7]
     ];
     var prisms = [
-      { x: 4.8,  y: -1.6, z: 12.5, sx: 1.45, sy: 2.3,  sz: 1.45, rx: 0.3, ry: 0.6, vx: 0.08, vy: 0.14 },
-      { x: -5.4, y: -1.2, z: 16.0, sx: 1.8,  sy: 1.2,  sz: 1.8,  rx: 0.8, ry: 0.2, vx: 0.06, vy: -0.11 },
-      { x: 2.2,  y: -2.4, z: 21.5, sx: 1.1,  sy: 1.75, sz: 1.1,  rx: 0.4, ry: 1.1, vx: -0.07, vy: 0.09 }
+      { x: -6.2, y: -1.4, z: 14.5, sx: 1.65, sy: 1.15, sz: 1.65, rx: 0.7, ry: 0.2, vx: 0.07, vy: -0.12 },
+      { x: 6.4,  y: -2.1, z: 17.5, sx: 1.35, sy: 2.0,  sz: 1.35, rx: 0.3, ry: 0.9, vx: 0.09, vy: 0.14 },
+      { x: -2.8, y: -2.9, z: 22.0, sx: 1.1,  sy: 1.4,  sz: 1.1,  rx: 0.5, ry: 1.2, vx: -0.06, vy: 0.10 }
     ];
+
+    /* Sparse 3D depth sparks drifting forward along Z */
+    var SPARKS = [];
+    for (var si = 0; si < 42; si++) {
+      SPARKS.push({
+        x: (Math.sin(si * 12.9898) * 43758.5453 % 1) * 18 - 9,
+        y: (Math.cos(si * 78.233) * 19283.123 % 1) * 8 - 3.5,
+        z: 3 + (si / 42) * 20,
+        spd: 0.65 + (si % 5) * 0.22,
+        red: si % 3 === 0
+      });
+    }
 
     function resize() {
       var w = Math.max(1, window.innerWidth);
@@ -3060,7 +3308,6 @@
     }
 
     function project(x, y, z, fov, cx, cy, yaw, pitch) {
-      /* Camera yaw + pitch rotation */
       var cosY = Math.cos(yaw), sinY = Math.sin(yaw);
       var x1 = x * cosY - z * sinY;
       var z1 = x * sinY + z * cosY;
@@ -3077,57 +3324,77 @@
     function draw() {
       ctx.clearRect(0, 0, W, H);
 
-      var fov = Math.min(W, H) * 0.92;
-      var cx = W * 0.52;
-      var cy = H * 0.42;
-      var yaw = cmx * 0.10;
-      var pitch = 0.20 + cmy * 0.06;
+      var fov = Math.min(W, H) * 0.94;
+      var cx = W * 0.50;
+      var cy = H * 0.44;
+      var yaw = cmx * 0.075;
+      var pitch = 0.21 + cmy * 0.045;
 
-      /* 1. 3D Perspective Architectural Wireframe Terrain */
-      var COLS = 22;
-      var ROWS = 17;
-      var cellX = 1.15;
-      var cellZ = 1.18;
-      var zTravel = (time * 0.55 + cScroll * 0.0042) % cellZ;
-      var zBaseOffset = Math.floor((time * 0.55 + cScroll * 0.0042) / cellZ);
+      /* Map mouse roughly into 3D terrain plane for live magnetic elevation ripple */
+      var targetWx = cmx * 9.5;
+      var targetWz = 6.5 + (1 - (cmy * 0.5 + 0.5)) * 12.0;
+
+      /* 1. Reactive 3D Perspective Architectural Wireframe Terrain */
+      var COLS = 24;
+      var ROWS = 18;
+      var cellX = 1.12;
+      var cellZ = 1.15;
+      var travel = time * 0.68 + cScroll * 0.0046;
+      var zTravel = travel % cellZ;
+      var zBaseOffset = Math.floor(travel / cellZ);
 
       var grid = new Array(ROWS);
       for (var r = 0; r < ROWS; r++) {
         grid[r] = new Array(COLS);
-        var wz = 3.2 + r * cellZ - zTravel;
+        var wz = 3.0 + r * cellZ - zTravel;
         var worldRow = r + zBaseOffset;
         for (var c = 0; c < COLS; c++) {
           var wx = (c - (COLS - 1) * 0.5) * cellX;
           var wave =
-            Math.sin(wx * 0.46 + time * 0.65) * 0.44 +
-            Math.cos(worldRow * 0.38 - time * 0.42) * 0.36 +
-            Math.sin((wx + worldRow * 0.7) * 0.28) * 0.22;
-          var wy = 2.65 - wave;
+            Math.sin(wx * 0.46 + time * 0.72) * 0.48 +
+            Math.cos(worldRow * 0.36 - time * 0.48) * 0.40 +
+            Math.sin((wx + worldRow * 0.65) * 0.26) * 0.24;
+
+          /* Interactive 3D elevation peak under user cursor */
+          var mouseBoost = 0;
+          if (hasMouse) {
+            var ddx = wx - targetWx;
+            var ddz = wz - targetWz;
+            var d2 = ddx * ddx + ddz * ddz;
+            if (d2 < 18.0) {
+              mouseBoost = Math.exp(-d2 * 0.16) * (0.95 + 0.18 * Math.sin(time * 4.0 - Math.sqrt(d2) * 1.4));
+            }
+          }
+
+          var wy = 2.65 - wave - mouseBoost;
           var pt = project(wx, wy, wz, fov, cx, cy, yaw, pitch);
-          if (pt) pt.wave = wave;
+          if (pt) {
+            pt.wave = wave;
+            pt.boost = mouseBoost;
+          }
           grid[r][c] = pt;
         }
       }
 
-      /* Draw horizontal & longitudinal perspective wireframe lines */
-      ctx.lineWidth = 0.85;
+      /* Draw perspective wireframe & glowing reactive nodes */
       for (var r2 = 0; r2 < ROWS; r2++) {
         var depthT = 1 - r2 / (ROWS - 1);
-        var fade = Math.pow(depthT, 1.25) * (r2 === 0 ? 0.55 : 1);
+        var fade = Math.pow(depthT, 1.15) * (r2 === 0 ? 0.55 : 1);
         for (var c2 = 0; c2 < COLS; c2++) {
           var p0 = grid[r2][c2];
           if (!p0) continue;
 
-          var crest = Math.max(0, (p0.wave - 0.15) / 0.85);
+          var crest = Math.max(0, (p0.wave - 0.12) / 0.88);
+          var energy = Math.min(1, crest * 0.72 + p0.boost * 1.05);
+          var edgeFade = 1 - Math.abs((c2 / (COLS - 1)) - 0.5) * 1.38;
+          var alpha = Math.max(0, fade * Math.max(0.14, edgeFade));
+
           if (c2 + 1 < COLS && grid[r2][c2 + 1]) {
             var pr = grid[r2][c2 + 1];
-            var edgeFade = 1 - Math.abs((c2 / (COLS - 1)) - 0.5) * 1.45;
-            var alpha = Math.max(0, fade * Math.max(0.12, edgeFade));
-            if (crest > 0.36) {
-              ctx.strokeStyle = 'rgba(224,16,48,' + (alpha * (0.14 + crest * 0.26)).toFixed(3) + ')';
-            } else {
-              ctx.strokeStyle = 'rgba(175,186,204,' + (alpha * 0.13).toFixed(3) + ')';
-            }
+            ctx.lineWidth = energy > 0.45 ? 1.15 : 0.8;
+            ctx.strokeStyle = energy > 0.30
+              ? 'rgba(224,16,48,' + Math.min(0.62, alpha * (0.18 + energy * 0.48)).toFixed(3) + ')'
+              : 'rgba(182,194,212,' + (alpha * 0.17).toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(pr.x, pr.y);
@@ -3136,40 +3403,53 @@
 
           if (r2 + 1 < ROWS && grid[r2 + 1][c2]) {
             var pb = grid[r2 + 1][c2];
-            var eFade2 = 1 - Math.abs((c2 / (COLS - 1)) - 0.5) * 1.45;
-            var alpha2 = Math.max(0, fade * Math.max(0.10, eFade2));
-            ctx.strokeStyle = crest > 0.45
-              ? 'rgba(224,16,48,' + (alpha2 * 0.22).toFixed(3) + ')'
-              : 'rgba(160,172,190,' + (alpha2 * 0.10).toFixed(3) + ')';
+            ctx.lineWidth = energy > 0.45 ? 1.1 : 0.78;
+            ctx.strokeStyle = energy > 0.34
+              ? 'rgba(224,16,48,' + Math.min(0.55, alpha * (0.16 + energy * 0.42)).toFixed(3) + ')'
+              : 'rgba(166,178,196,' + (alpha * 0.13).toFixed(3) + ')';
             ctx.beginPath();
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(pb.x, pb.y);
             ctx.stroke();
           }
 
-          /* Crisp 3D vertex nodes on prominent crests */
-          if (crest > 0.48 && depthT > 0.25) {
-            ctx.fillStyle = 'rgba(255,42,72,' + (fade * crest * 0.58).toFixed(3) + ')';
-            ctx.fillRect(p0.x - 1.2, p0.y - 1.2, 2.4, 2.4);
+          /* Crisp crimson sparks on active 3D peaks & cursor ripple */
+          if (energy > 0.42 && depthT > 0.20) {
+            var sz = 2.0 + energy * 2.2;
+            ctx.fillStyle = 'rgba(255,42,72,' + Math.min(0.88, fade * energy * 0.92).toFixed(3) + ')';
+            ctx.fillRect(p0.x - sz * 0.5, p0.y - sz * 0.5, sz, sz);
           }
         }
       }
 
-      /* 2. Peripheral 3D Rotating Architectural Prisms */
+      /* 2. Floating 3D depth sparks drifting forward */
+      for (var s = 0; s < SPARKS.length; s++) {
+        var sp = SPARKS[s];
+        var sz3 = ((sp.z - time * sp.spd - cScroll * 0.0025) % 20 + 20) % 20 + 2.5;
+        var pp = project(sp.x, sp.y, sz3, fov, cx, cy, yaw, pitch);
+        if (!pp || pp.x < -10 || pp.x > W + 10 || pp.y < -10 || pp.y > H + 10) continue;
+        var aSp = Math.max(0, 1 - sz3 / 22) * 0.58;
+        var rSp = Math.max(1.1, Math.min(2.6, pp.s * 0.025));
+        ctx.fillStyle = sp.red
+          ? 'rgba(255,42,72,' + aSp.toFixed(3) + ')'
+          : 'rgba(210,220,235,' + (aSp * 0.65).toFixed(3) + ')';
+        ctx.fillRect(pp.x - rSp * 0.5, pp.y - rSp * 0.5, rSp, rSp);
+      }
+
+      /* 3. Peripheral 3D Rotating Architectural Prisms */
       for (var k = 0; k < prisms.length; k++) {
         var prm = prisms[k];
-        var arx = prm.rx + time * prm.vx + cScroll * 0.00045;
+        var arx = prm.rx + time * prm.vx + cScroll * 0.0005;
         var ary = prm.ry + time * prm.vy;
         var cRx = Math.cos(arx), sRx = Math.sin(arx);
         var cRy = Math.cos(ary), sRy = Math.sin(ary);
-        var pyShift = prm.y - cScroll * 0.0007 * (k === 0 ? 1 : 0.6);
+        var pyShift = prm.y - cScroll * 0.0006 * (k === 0 ? 1 : 0.7);
 
         var verts = [];
         for (var v = 0; v < CUBE_V.length; v++) {
           var vx = CUBE_V[v][0] * prm.sx;
           var vy = CUBE_V[v][1] * prm.sy;
           var vz = CUBE_V[v][2] * prm.sz;
-          /* Local Y then X rotation */
           var tx = vx * cRy - vz * sRy;
           var tz = vx * sRy + vz * cRy;
           var ty = vy * cRx - tz * sRx;
@@ -3182,8 +3462,8 @@
           var b = verts[CUBE_E[e][1]];
           if (!a || !b) continue;
           var isAccent = (e === 0 || e === 4);
-          ctx.lineWidth = isAccent ? 1.3 : 0.8;
-          ctx.strokeStyle = isAccent ? 'rgba(224,16,48,0.34)' : 'rgba(210,220,235,0.11)';
+          ctx.lineWidth = isAccent ? 1.4 : 0.85;
+          ctx.strokeStyle = isAccent ? 'rgba(224,16,48,0.44)' : 'rgba(210,220,235,0.14)';
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -3198,7 +3478,7 @@
       var dt = Math.min(0.05, Math.max(0.001, (ts - last) * 0.001));
       last = ts;
       time += dt;
-      var damp = 1 - Math.exp(-dt * 5.0);
+      var damp = 1 - Math.exp(-dt * 5.2);
       cmx += (mx - cmx) * damp;
       cmy += (my - cmy) * damp;
       cScroll += (scrollY - cScroll) * damp;
@@ -3209,6 +3489,9 @@
     resize();
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', function (e) {
+      hasMouse = true;
+      pxMouse = e.clientX;
+      pyMouse = e.clientY;
       mx = (e.clientX / Math.max(1, W)) * 2 - 1;
       my = (e.clientY / Math.max(1, H)) * 2 - 1;
     }, { passive: true });
