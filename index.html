@@ -803,64 +803,56 @@
       -webkit-user-drag: none;
     }
 
-    /* Editorial diagonal smoked-glass facet ('стеклянный срез') masked strictly to silhouette */
-    .portrait-glass-sheen {
+    /* Clean frameless smoked-glass bevel ('стеклянный срез') — sweeps off the eyes/nose, zero box edges */
+    .portrait-glass-facet {
       position: absolute;
-      inset: 0;
+      inset: -10% -18% 0 -10%;
       z-index: 3;
       pointer-events: none;
-      -webkit-mask-size: contain;
-      mask-size: contain;
-      -webkit-mask-position: center bottom;
-      mask-position: center bottom;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
+      -webkit-mask-image: radial-gradient(46% 45% at 54% 48%, #000 16%, rgba(0, 0, 0, 0.44) 54%, transparent 94%);
+      mask-image: radial-gradient(46% 45% at 54% 48%, #000 16%, rgba(0, 0, 0, 0.44) 54%, transparent 94%);
     }
 
-    /* Upper-right beveled smoked crimson glass plane with subtle specular reflection */
-    .portrait-glass-sheen::before {
+    /* Translucent architectural glass plane catching studio crimson light cleanly at upper-right */
+    .portrait-glass-facet::before {
       content: '';
       position: absolute;
       inset: 0;
+      clip-path: polygon(36% 0%, 100% 0%, 100% 100%, 87% 100%);
       background:
-        radial-gradient(300px circle at var(--lx, 68%) var(--ly, 28%), rgba(255, 255, 255, 0.22) 0%, rgba(255, 42, 72, 0.16) 34%, transparent 72%),
-        linear-gradient(228deg,
-          rgba(255, 42, 72, 0.30) 0%,
-          rgba(224, 16, 48, 0.18) 38%,
-          rgba(255, 240, 244, 0.14) 48.2%,
-          rgba(255, 255, 255, 0.32) 49.4%,
-          rgba(255, 42, 72, 0.10) 50.6%,
-          transparent 54%);
-      mix-blend-mode: screen;
-      opacity: 0.78;
+        radial-gradient(260px circle at var(--lx, 66%) var(--ly, 30%), rgba(255, 64, 96, 0.16) 0%, rgba(224, 16, 48, 0.08) 46%, transparent 76%),
+        linear-gradient(237deg,
+          rgba(224, 16, 48, 0.14) 0%,
+          rgba(255, 255, 255, 0.05) 52%,
+          rgba(255, 255, 255, 0.14) 98.4%,
+          rgba(255, 255, 255, 0.24) 99.6%,
+          transparent 100%);
+      backdrop-filter: saturate(1.06) contrast(1.02);
+      -webkit-backdrop-filter: saturate(1.06) contrast(1.02);
     }
 
-    /* Soft refractive glow & depth polish along the glass bevel */
-    .portrait-glass-edge {
+    /* Delicate optical edge sheen inside the glass bevel (no harsh laser scar, keeps hair black & natural) */
+    .portrait-glass-facet::after {
+      content: '';
       position: absolute;
       inset: 0;
-      z-index: 4;
-      pointer-events: none;
+      clip-path: polygon(36% 0%, 100% 0%, 100% 100%, 87% 100%);
+      background: linear-gradient(123deg, transparent 0%, rgba(255, 255, 255, 0.06) 48%, rgba(224, 16, 48, 0.15) 100%);
       mix-blend-mode: soft-light;
-      opacity: 0.85;
-      background:
-        linear-gradient(228deg,
-          rgba(224, 16, 48, 0.26) 0%,
-          rgba(255, 255, 255, 0.22) 49.0%,
-          rgba(255, 255, 255, 0.48) 49.6%,
-          transparent 51.5%);
-      -webkit-mask-size: contain;
-      mask-size: contain;
-      -webkit-mask-position: center bottom;
-      mask-position: center bottom;
-      -webkit-mask-repeat: no-repeat;
-      mask-repeat: no-repeat;
-      animation: glassBevelBreathe 7s ease-in-out infinite alternate;
+      opacity: 0.88;
     }
 
-    @keyframes glassBevelBreathe {
-      0%   { opacity: 0.68; }
-      100% { opacity: 0.96; }
+    /* Subtle razor-thin 1px glass edge glint aligned strictly to the bevel */
+    .portrait-glass-cut {
+      position: absolute;
+      inset: -10% -18% 0 -10%;
+      width: 128%;
+      max-width: none !important;
+      height: 110% !important;
+      z-index: 4;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(45% 44% at 54% 48%, #000 18%, rgba(0, 0, 0, 0.42) 56%, transparent 94%);
+      mask-image: radial-gradient(45% 44% at 54% 48%, #000 18%, rgba(0, 0, 0, 0.42) 56%, transparent 94%);
     }
 
     /* Clean architectural co-founder signature tucked at bottom-left of portrait fade */
@@ -1894,7 +1886,12 @@
     }
 
     /* Responsive */
-    @media (max-width: 900px) {
+    @media (max-width: 1120px) {
+      .header-inner { gap: 14px; }
+      .nav a { padding: 8px 9px; font-size: 0.85rem; }
+    }
+
+    @media (max-width: 980px) {
       .site-root { --header-h: 62px; }
       .burger { display: block; }
 
@@ -2066,8 +2063,19 @@
                     fetchpriority="high"
                     decoding="sync"
                   />
-                  <div class="portrait-glass-sheen" id="portrait-glass-sheen" aria-hidden="true"></div>
-                  <div class="portrait-glass-edge" id="portrait-glass-edge" aria-hidden="true"></div>
+                  <div class="portrait-glass-facet" id="portrait-glass-facet" aria-hidden="true"></div>
+                  <svg class="portrait-glass-cut" id="portrait-glass-cut" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="glassBevelGrad" x1="36" y1="0" x2="87" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                        <stop offset="22%" stop-color="#ffffff" stop-opacity="0.22" />
+                        <stop offset="56%" stop-color="#ff2a48" stop-opacity="0.32" />
+                        <stop offset="86%" stop-color="#ffffff" stop-opacity="0.14" />
+                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="36" y1="0" x2="87" y2="100" stroke="url(#glassBevelGrad)" stroke-width="1.1" vector-effect="non-scaling-stroke" />
+                  </svg>
                 </div>
                 <div class="portrait-sig">
                   <span class="portrait-sig-name" data-i18n="sig_name">Yeraly Abutalifuly</span>
@@ -2920,9 +2928,12 @@
 (function () {
   'use strict';
 
-  /* Vercel Serverless Function endpoint — keeps TG_BOT_TOKEN secret on server */
+  /* Vercel Serverless Function endpoint — works both on Vercel and when previewing local index.html */
+  var isLocalPreview = window.location.protocol === 'file:' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1';
   window.LEAD_CONFIG = {
-    apiUrl: '/api/lead'
+    apiUrl: isLocalPreview ? 'https://yeraly-frontend.vercel.app/api/lead' : '/api/lead'
   };
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3348,7 +3359,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) setOpen(false);
+      if (window.innerWidth > 980) setOpen(false);
     });
   })();
 
@@ -3694,20 +3705,10 @@
     update();
   })();
 
-  /* Portrait: subtle scroll parallax + soft silhouette-masked glass light refraction (head stays steady!) */
+  /* Portrait: subtle scroll parallax + clean frameless smoked-glass bevel (face stays crisp & steady) */
   (function heroPortraitScroll() {
     var figure = document.getElementById('portrait-figure');
-    var img = document.getElementById('hero-3d-img');
-    var sheen = document.getElementById('portrait-glass-sheen');
-    var edge = document.getElementById('portrait-glass-edge');
-    if (img) {
-      var maskUrl = 'url("' + img.getAttribute('src') + '")';
-      [sheen, edge].forEach(function (el) {
-        if (!el) return;
-        el.style.webkitMaskImage = maskUrl;
-        el.style.maskImage = maskUrl;
-      });
-    }
+    var facet = document.getElementById('portrait-glass-facet');
     if (!figure || reduceMotion) return;
 
     var ticking = false;
@@ -3723,13 +3724,13 @@
       }
     }, { passive: true });
 
-    /* Gentle cursor specular reflection across the glass facet — portrait itself stays calm & steady */
-    if (sheen) {
+    /* Gentle cursor specular shift strictly inside the upper-right glass facet */
+    if (facet) {
       window.addEventListener('pointermove', function (e) {
         var nx = (e.clientX / Math.max(1, window.innerWidth)) * 100;
         var ny = (e.clientY / Math.max(1, window.innerHeight)) * 100;
-        sheen.style.setProperty('--lx', (35 + nx * 0.55).toFixed(1) + '%');
-        sheen.style.setProperty('--ly', (10 + ny * 0.50).toFixed(1) + '%');
+        facet.style.setProperty('--lx', (58 + nx * 0.36).toFixed(1) + '%');
+        facet.style.setProperty('--ly', (8 + ny * 0.38).toFixed(1) + '%');
       }, { passive: true });
     }
   })();
