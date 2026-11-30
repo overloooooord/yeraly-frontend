@@ -1,0 +1,36 @@
+# Klim Systems — Senior Engineering Studio & Dedicated Product Squads
+
+> Senior engineering collective delivering production backends, internal operations platforms, and deterministic AI workflows end to end — architecture, database schema, automated tests, and server deployment overseen directly by Co-Founder & Principal Engineer Yeraly Abutalifuly. Matched senior specialists or full product squads within 48 hours, with daily US, EU, and CIS timezone overlap.
+
+## Core Capabilities
+
+- **Production Backends & APIs**: Multi-tenant SaaS architectures, PostgreSQL schemas, REST & WebSocket APIs, JWT/OAuth auth flows, rate limiting, and background job queues (Python, Django/DRF, FastAPI, Redis).
+- **Internal Ops & Workflow Automation**: Replacing fragile spreadsheets and manual routines with reliable dashboards, idempotent schedulers, automated PDF/XLSX reporting, and API/webhook/IMAP/Telegram pipelines (React, Angular, TypeScript, Playwright, WebSockets).
+- **Deterministic Applied AI**: Integrating LLMs (OpenAI, Claude) and ML scoring (XGBoost, SHAP) behind strict JSON contracts, deterministic validation rules, audit trails, and human-in-the-loop review gates.
+- **Launch, Tracking & Legacy Rescue**: Stabilizing inherited or half-finished codebases, adding automated test suites, server-side ad conversion tracking (Events API), and production CI/CD deployment (Docker, Linux, Nginx, Azure, Vercel, GitHub Actions).
+
+## Selected Production Systems
+
+- **R&D Right Now (United States, Commercial)**: Production web platform & serverless Python lead-intake API on Azure Static Web Apps and Azure Functions with automatic mail failover so inbound inquiries never drop.
+- **Flavor Tree (Top-5 OneIdea 2026 x Efes)**: Multi-tenant B2B hospitality venue platform with QR/NFC menus and a deterministic Python/TypeScript LLM JSON matching engine (150+ backend tests).
+- **SMM Radar (Multi-tenant SaaS)**: 18k lines, 703 automated green tests; crash-safe weekly PDF/XLSX competitor intelligence platform (Django, Playwright, XlsxWriter, SQLite WAL, Docker, Caddy).
+- **Real-time Support & Ticket Operations Platform (Commercial)**: ~8.2k lines (FastAPI WebSocket backend + TypeScript SPA), async workers, three-service OAuth chains, IMAP OTP ingestion, SQLite WAL audit log.
+- **InVision U (Decentrathon 5.0 Finalist · inDrive Track)**: Explainable AI candidate scoring pipeline combining essay NLP, XGBoost, SHAP explanations, fairness audit, and human panel review queue.
+- **Finance Bridge (financebridge.kz)**: Commercial B2B corporate accounting web platform with server-side Events API conversion tracking.
+
+## Delivery Model
+
+- **48-Hour Specialist Matching**: Dedicated senior engineer or tailored product squad aligned to your exact stack and domain.
+- **Direct to Technical Leadership**: Speak directly with Principal Engineer Yeraly Abutalifuly and matched engineers — zero account-manager telephone game.
+- **Weekly Working Builds**: First production release typically in 2–4 weeks with automated test coverage, full repository ownership, and clean documentation.
+
+## Contact & Links
+
+- Website: https://yeraly-frontend.vercel.app/
+- Leadership: Yeraly Abutalifuly (Co-Founder & Principal Engineer)
+- Email: kk.abutalifuly@icloud.com
+- WhatsApp: +7 775 426 6667
+- Telegram: https://t.me/dreamdrainer
+- GitHub: https://github.com/overloooooord
+- LinkedIn: https://www.linkedin.com/in/yeraly-klim-9a1233453/
+- Languages: English, Russian, Kazakh
