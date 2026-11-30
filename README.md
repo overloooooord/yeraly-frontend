@@ -1,4 +1,4 @@
-# Yeraly Abutalifuly — Single-Page Site (Vercel)
+# Klim Systems: Single-Page Site (Vercel)
 
 Static single-page B2B portfolio (`EN` default for US/Explee ads, `?lang=ru` for RU/KZ ads) + Vercel Serverless Function (`/api/lead`) that delivers leads directly to Telegram with UTM & Vercel Geo headers while keeping your bot token off the client.
 

@@ -3,8 +3,8 @@
  * Forwards website project inquiries securely to Telegram Bot API.
  *
  * Required Vercel Environment Variables:
- *   TG_BOT_TOKEN  — Telegram bot token from @BotFather
- *   TG_CHAT_ID    — Your numeric Telegram chat_id (optional if you sent /start to the bot)
+ *   TG_BOT_TOKEN: Telegram bot token from @BotFather
+ *   TG_CHAT_ID: Your numeric Telegram chat_id (optional if you sent /start to the bot)
  */
 
 function escapeHtml(str) {
@@ -89,7 +89,7 @@ module.exports = async function handler(req, res) {
     if (!chatId) {
       return res.status(503).json({
         ok: false,
-        error: 'TG_CHAT_ID not configured yet — send /start to your Telegram bot or set TG_CHAT_ID in Vercel env'
+        error: 'TG_CHAT_ID not configured yet. Send /start to your Telegram bot or set TG_CHAT_ID in Vercel env'
       });
     }
 

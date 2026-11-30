@@ -1,6 +1,6 @@
-# Klim Systems — Senior Engineering Studio & Dedicated Product Squads
+# Klim Systems: Senior Engineering Studio & Dedicated Product Squads
 
-> Senior engineering collective delivering production backends, internal operations platforms, and deterministic AI workflows end to end — architecture, database schema, automated tests, and server deployment overseen directly by Co-Founder & Principal Engineer Yeraly Abutalifuly. Matched senior specialists or full product squads within 48 hours, with daily US, EU, and CIS timezone overlap.
+> Senior engineering collective delivering production backends, internal operations platforms, and deterministic AI workflows end to end, with architecture, database schema, automated tests, and server deployment overseen directly by Co-Founder & Principal Engineer Yeraly Abutalifuly. Matched senior specialists or full product squads within 48 hours, with daily US, EU, and CIS timezone overlap.
 
 ## Core Capabilities
 
@@ -21,7 +21,7 @@
 ## Delivery Model
 
 - **48-Hour Specialist Matching**: Dedicated senior engineer or tailored product squad aligned to your exact stack and domain.
-- **Direct to Technical Leadership**: Speak directly with Principal Engineer Yeraly Abutalifuly and matched engineers — zero account-manager telephone game.
+- **Direct to Technical Leadership**: Speak directly with Principal Engineer Yeraly Abutalifuly and matched engineers, with zero account-manager telephone game.
 - **Weekly Working Builds**: First production release typically in 2–4 weeks with automated test coverage, full repository ownership, and clean documentation.
 
 ## Contact & Links
